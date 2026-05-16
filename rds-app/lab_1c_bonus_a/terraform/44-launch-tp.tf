@@ -3,7 +3,7 @@ resource "aws_launch_template" "rds_app_ec2" {
   name     = "rds-app-asg-lt"
   image_id = "ami-0365298ecd8182a83" # Replace with the AMI for your Golden Image (AL2023).
   #image_id = data.aws_ssm_parameter.al2023.value  # Alternatively, use latest AL2023 AMI via SSM Parameter Store (From Aaron's code. Looks simpler)
-  instance_type          = "t3.micro"
+  instance_type = "t3.micro"
 
   user_data = base64encode(local.rds_app_user_data)
 
@@ -26,18 +26,18 @@ resource "aws_launch_template" "rds_app_ec2" {
 
   monitoring {
     enabled = true
-    }
+  }
 
   tag_specifications {
     resource_type = "instance"
 
-tags = {
-    Name        = "rds-app-instance"
-    App         = "${local.application}"
-    Environment = "${local.environment}"
-    Service     = "post-notes"
-    Component   = "compute-ec2"
-    Scope       = "frontend"
+    tags = {
+      Name        = "rds-app-instance"
+      App         = "${local.application}"
+      Environment = "${local.environment}"
+      Service     = "post-notes"
+      Component   = "compute-ec2"
+      Scope       = "frontend"
     }
   }
 }

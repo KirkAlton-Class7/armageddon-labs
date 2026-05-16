@@ -24,7 +24,7 @@ resource "aws_instance" "rds_app" {
     version = "$Latest"
   }
 
-  subnet_id = local.random_private_app_subnet
+  subnet_id              = local.random_private_app_subnet
   vpc_security_group_ids = [aws_security_group.rds_app_ec2.id]
 
   associate_public_ip_address = false

@@ -89,38 +89,38 @@ resource "aws_iam_policy" "ec2_cloudwatch_logs_role" {
 
 # IAM Policy Data - EC2 CloudWatch Logs Role
 data "aws_iam_policy_document" "ec2_cloudwatch_logs_role" {
-  
+
   # Allow CloudWatch Agent to write metric data to CloudWatch Metrics
   statement {
-  sid    = "AllowCloudWatchMetrics"
-  effect = "Allow"
+    sid    = "AllowCloudWatchMetrics"
+    effect = "Allow"
 
-  actions = [
-    "cloudwatch:PutMetricData"
-  ]
+    actions = [
+      "cloudwatch:PutMetricData"
+    ]
 
-  resources = ["*"]  # CloudWatch doesn't support ARNs for PutMetricData
+    resources = ["*"] # CloudWatch doesn't support ARNs for PutMetricData
 
-  condition {
-    test     = "StringEquals"
-    variable = "cloudwatch:namespace"
-    values   = ["rds-app"]
+    condition {
+      test     = "StringEquals"
+      variable = "cloudwatch:namespace"
+      values   = ["rds-app"]
+    }
   }
-}
   # Allow CloudWatch Agent to write log data to CloudWatch Logs
   statement {
-  sid    = "AllowEC2LogGroupActions"
-  effect = "Allow"
-  actions = [
-    "logs:CreateLogGroup",
-    "logs:DescribeLogGroups",
-  ]
-  resources = [
-    "arn:aws:logs:${local.region}:${local.account_id}:log-group:*",
-    "arn:aws:logs:${local.region}:${local.account_id}:log-group:/aws/ec2/cloudwatch-agent/rds-app-${local.name_suffix}",
-    "arn:aws:logs:${local.region}:${local.account_id}:log-group:/ec2-system-logs-${local.name_suffix}"
-  ]
-}
+    sid    = "AllowEC2LogGroupActions"
+    effect = "Allow"
+    actions = [
+      "logs:CreateLogGroup",
+      "logs:DescribeLogGroups",
+    ]
+    resources = [
+      "arn:aws:logs:${local.region}:${local.account_id}:log-group:*",
+      "arn:aws:logs:${local.region}:${local.account_id}:log-group:/aws/ec2/cloudwatch-agent/rds-app-${local.name_suffix}",
+      "arn:aws:logs:${local.region}:${local.account_id}:log-group:/ec2-system-logs-${local.name_suffix}"
+    ]
+  }
 
   statement {
     sid    = "AllowEC2LogStreamActions"
@@ -133,9 +133,9 @@ data "aws_iam_policy_document" "ec2_cloudwatch_logs_role" {
     ]
 
     resources = [
-      "arn:aws:logs:${local.region}:${local.account_id}:log-group:/ec2-system-logs-${local.name_suffix}:log-stream:*",   
+      "arn:aws:logs:${local.region}:${local.account_id}:log-group:/ec2-system-logs-${local.name_suffix}:log-stream:*",
       "arn:aws:logs:${local.region}:${local.account_id}:log-group:/aws/ec2/cloudwatch-agent/rds-app-${local.name_suffix}:log-stream:*"
-      ]
+    ]
   }
 }
 

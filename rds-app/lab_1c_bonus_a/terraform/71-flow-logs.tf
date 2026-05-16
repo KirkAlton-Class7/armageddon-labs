@@ -15,5 +15,5 @@ resource "aws_flow_log" "vpc" {
     Environment = local.environment
     Component   = "logging-vpc"
     Scope       = "network"
-    }
+  }
 }

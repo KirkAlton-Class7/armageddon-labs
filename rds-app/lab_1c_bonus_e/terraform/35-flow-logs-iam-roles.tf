@@ -4,10 +4,10 @@ resource "aws_iam_role" "vpc_flow_log_role" {
   assume_role_policy = data.aws_iam_policy_document.vpc_flow_log_assume_role.json
 
   tags = {
-    Name      = "vpc-flow-log-role"
-    Component = "iam"
-    DataClass = "internal"
-    AccessLevel  = "write"
+    Name        = "vpc-flow-log-role"
+    Component   = "iam"
+    DataClass   = "internal"
+    AccessLevel = "write"
   }
 }
 

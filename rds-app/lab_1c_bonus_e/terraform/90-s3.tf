@@ -95,8 +95,8 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "waf_logs_bucket" 
 # Conditional Terraform Manged S3 Bucket - WAF Firehose Logs
 resource "aws_s3_bucket" "waf_firehose_logs" {
   count = local.waf_log_mode.create_firehose_resources ? 1 : 0
-  
-  bucket = "aws-waf-logs-firehose-${local.region}-${local.bucket_suffix}"
+
+  bucket        = "aws-waf-logs-firehose-${local.region}-${local.bucket_suffix}"
   force_destroy = true
 
 }
