@@ -185,7 +185,7 @@ module "compute" {
   ec2_vpc_endpoints_ready = module.network.ec2_vpc_endpoints_ready
 
   # AMI ID
-  ami_id = var.ami_id
+  ami_id = data.aws_ssm_parameter.golden_rds_app.value
 
   # Certificate Validation — Regional TLS (ALB)
   #rds_app_cert_validation_fqdns = module.compute.rds_app_cert_validation_fqdns

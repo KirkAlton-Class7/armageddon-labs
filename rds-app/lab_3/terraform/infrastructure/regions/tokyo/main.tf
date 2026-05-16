@@ -189,7 +189,7 @@ module "compute" {
   ec2_vpc_endpoints_ready = module.network.ec2_vpc_endpoints_ready
 
   # AMI ID
-  ami_id = var.ami_id
+  ami_id = data.aws_ssm_parameter.golden_rds_app.value
 
   zone_id = module.dns.zone_id
 
