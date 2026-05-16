@@ -41,3 +41,8 @@ resource "aws_launch_template" "rds_app_asg" {
     }
   }
 }
+
+
+data "aws_ssm_parameter" "golden_rds_app" {
+  name = "/golden-images/rds-app/latest"
+}

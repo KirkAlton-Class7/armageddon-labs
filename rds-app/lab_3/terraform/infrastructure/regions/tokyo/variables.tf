@@ -76,11 +76,11 @@ variable "root_domain" {
 # COMPUTE — EC2 / AMI
 # ----------------------------------------------------------------
 
-variable "ami_id" {
-  description = "Golden AMI for compute instances."
-  type        = string
-  default     = "ami-025066d470f3455d2"
-}
+# variable "ami_id" {
+#   description = "Golden AMI for compute instances."
+#   type        = string
+#   default     = "ami-025066d470f3455d2"
+# }
 
 # ----------------------------------------------------------------
 # DATABASE — RDS

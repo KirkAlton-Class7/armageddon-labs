@@ -76,11 +76,11 @@ variable "root_domain" {
 # COMPUTE — EC2 / AMI
 # ----------------------------------------------------------------
 
-variable "ami_id" {
-  description = "Golden AMI for compute instances."
-  type        = string
-  default     = "ami-0569b9007d23630c2"
-}
+# variable "ami_id" {
+#   description = "Golden AMI for compute instances."
+#   type        = string
+#   default     = "ami-0569b9007d23630c2"
+# }
 
 # ----------------------------------------------------------------
 # OBSERVABILITY — DB + WAF

@@ -13,6 +13,7 @@ resource "aws_ssm_parameter" "cloudwatch_agent_config" {
 }
 
 
+
 # SSM Parameter Store - Username for LabMySQL DB
 resource "aws_ssm_parameter" "lab_mysql_db_username" {
   name  = "/lab/rds/mysql/db-username-${local.name_suffix}"

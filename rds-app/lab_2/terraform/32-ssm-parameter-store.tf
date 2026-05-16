@@ -15,6 +15,9 @@ resource "aws_ssm_parameter" "cloudwatch_agent_config" {
     DataClass    = "internal"
   }
 }
+
+
+
 # ----------------------------------------------------------------
 # SSM PARAMETER STORE — Database Connection Parameters
 # ----------------------------------------------------------------
