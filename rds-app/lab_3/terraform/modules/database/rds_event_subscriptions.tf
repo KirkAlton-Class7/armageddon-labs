@@ -5,7 +5,7 @@
 resource "aws_db_event_subscription" "rds_failure_events" {
   provider = aws.regional
 
-  name      = "rds-failure-events"
+  name      = "${local.name_prefix}-rds-failure-events"
   sns_topic = var.rds_failure_alert_topic_arn
 
   source_type = "db-instance"

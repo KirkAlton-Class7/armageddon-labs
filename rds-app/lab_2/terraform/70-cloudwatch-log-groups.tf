@@ -4,7 +4,7 @@
 
 # CWL Group - VPC Traffic
 resource "aws_cloudwatch_log_group" "vpc_flow_log" {
-  name              = "vpc-flow-log-${local.name_suffix}"
+  name              = "${local.name_prefix}-vpc-flow-log-${local.name_suffix}"
   retention_in_days = 1
 
   tags = {
@@ -24,7 +24,7 @@ resource "aws_cloudwatch_log_group" "vpc_flow_log" {
 
 # CWL Group - RDS App ALB Logs
 resource "aws_cloudwatch_log_group" "rds_app_alb_server_error" {
-  name              = "rds-app-alb-server-error-${local.name_suffix}"
+  name              = "${local.name_prefix}-rds-app-alb-server-error-${local.name_suffix}"
   retention_in_days = 1
 
   tags = {
@@ -46,7 +46,7 @@ resource "aws_cloudwatch_log_group" "rds_app_alb_server_error" {
 resource "aws_cloudwatch_log_group" "waf_logs" {
   count             = local.waf_log_mode.create_direct_resources ? 1 : 0
   provider          = aws.global
-  name              = "aws-waf-logs-${local.env}-${local.bucket_suffix}"
+  name              = "${local.name_prefix}-aws-waf-logs-${local.env}-${local.bucket_suffix}"
   retention_in_days = 1
 
   tags = {
@@ -68,7 +68,7 @@ resource "aws_cloudwatch_log_group" "waf_logs" {
 resource "aws_cloudwatch_log_group" "waf_firehose_logs" {
   count = local.waf_log_mode.create_firehose_resources ? 1 : 0
 
-  name              = "aws-waf-logs-firehose-${local.env}-${local.bucket_suffix}"
+  name              = "${local.name_prefix}-aws-waf-logs-firehose-${local.env}-${local.bucket_suffix}"
   retention_in_days = 1
 
   tags = {

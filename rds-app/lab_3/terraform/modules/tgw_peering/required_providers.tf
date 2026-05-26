@@ -12,6 +12,9 @@ terraform {
         aws.peer
       ]
     }
+    random = {
+      source = "hashicorp/random"
+    }
   }
 }
 

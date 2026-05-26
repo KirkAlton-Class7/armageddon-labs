@@ -5,7 +5,7 @@
 resource "aws_cloudfront_response_headers_policy" "static" {
   provider = aws.edge
 
-  name    = "rds-app-static-response-headers-${var.name_suffix}"
+  name    = "${local.name_prefix}-rds-app-static-response-headers-${var.name_suffix}"
   comment = "Explicit Cache-Control for static assets"
 
   custom_headers_config {

@@ -5,7 +5,7 @@
 # Auto Scaling Group for RDS App ASG
 resource "aws_autoscaling_group" "rds_app_asg" {
   provider            = aws.regional
-  name                = "rds-app-asg"
+  name                = "${local.name_prefix}-rds-app-asg"
   vpc_zone_identifier = var.private_app_subnet_ids
 
   desired_capacity  = 2
@@ -39,7 +39,7 @@ resource "aws_autoscaling_group" "rds_app_asg" {
 resource "aws_autoscaling_policy" "rds_app_asg" {
   provider = aws.regional
 
-  name                      = "rds-app-asg-policy"
+  name                      = "${local.name_prefix}-rds-app-asg-policy"
   autoscaling_group_name    = aws_autoscaling_group.rds_app_asg.id
   policy_type               = "TargetTrackingScaling"
   estimated_instance_warmup = 60

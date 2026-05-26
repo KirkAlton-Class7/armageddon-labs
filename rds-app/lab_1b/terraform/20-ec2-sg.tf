@@ -1,6 +1,6 @@
 # EC2 Public App Security Group
 resource "aws_security_group" "ec2_public_app" {
-  name        = "ec2-public-app-sg"
+  name        = "${local.name_prefix}-ec2-public-app-sg"
   description = "Allow all inbound traffic for HTTP and trusted IP for SSH"
   vpc_id      = aws_vpc.main.id
 

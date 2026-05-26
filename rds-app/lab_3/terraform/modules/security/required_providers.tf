@@ -11,5 +11,8 @@ terraform {
         aws.regional
       ]
     }
+    random = {
+      source = "hashicorp/random"
+    }
   }
 }

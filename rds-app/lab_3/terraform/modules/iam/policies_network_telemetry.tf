@@ -8,7 +8,7 @@ resource "aws_iam_policy" "firehose_network_telemetry_logs" {
 
   count = var.waf_log_mode.create_firehose_resources ? 1 : 0
 
-  name   = "firehose-network-telemetry-logs"
+  name   = "${local.name_prefix}-firehose-network-telemetry-logs"
   policy = data.aws_iam_policy_document.firehose_network_telemetry_logs[0].json
 
   tags = merge(

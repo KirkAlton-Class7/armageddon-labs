@@ -5,7 +5,7 @@
 resource "aws_security_group" "rds_app_asg" {
   provider = aws.regional
 
-  name        = "rds-app-asg-sg"
+  name        = "${local.name_prefix}-rds-app-asg-sg"
   description = "Only allow inbound traffic from public-application-lb-sg"
   vpc_id      = var.vpc_id
 

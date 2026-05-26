@@ -91,3 +91,15 @@ variable "rds_failure_alert_topic_arn" {
   description = "SNS topic ARN for RDS alerts."
   type        = string
 }
+
+variable "app" {
+  type        = string
+  description = "Application name used for unique resource name prefixes."
+  default     = "rds-app-db"
+}
+
+variable "env" {
+  type        = string
+  description = "Environment name used for unique resource name prefixes."
+  default     = "dev"
+}

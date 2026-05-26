@@ -8,7 +8,7 @@ variable "vpc_cidr" {
 variable "app" {
   type        = string
   description = "Application name (short)"
-  default     = "rds-app"
+  default     = "rds-app-1c-e"
 }
 
 # Input Environment

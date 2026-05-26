@@ -3,6 +3,8 @@
 # ----------------------------------------------------------------
 
 locals {
+  name_prefix   = var.name_prefix
+  bucket_suffix = random_id.object_storage_suffix.hex
 
   # ----------------------------------------------------------------
   # TEMPLATES — User Data & Agent Config

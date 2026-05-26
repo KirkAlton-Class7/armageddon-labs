@@ -29,7 +29,7 @@ data "aws_cloudfront_origin_request_policy" "all_viewer_except_host" {
 
 resource "aws_cloudfront_response_headers_policy" "static" {
   provider = aws.global
-  name     = "rds-app-static-response-headers-${local.name_suffix}"
+  name     = "${local.name_prefix}-rds-app-static-response-headers-${local.name_suffix}"
   comment  = "Explicit Cache-Control for static assets"
 
   custom_headers_config {
@@ -48,7 +48,7 @@ resource "aws_cloudfront_response_headers_policy" "static" {
 
 resource "aws_cloudfront_cache_policy" "cache_static" {
   provider    = aws.global
-  name        = "rds-app-cache-static-${local.name_suffix}"
+  name        = "${local.name_prefix}-rds-app-cache-static-${local.name_suffix}"
   comment     = "Aggressive caching for /static/*"
   default_ttl = 86400    # 1 day
   max_ttl     = 31536000 # 1 year
@@ -79,7 +79,7 @@ resource "aws_cloudfront_cache_policy" "cache_static" {
 
 resource "aws_cloudfront_origin_request_policy" "static" {
   provider = aws.global
-  name     = "rds-app-orp-static-${local.name_suffix}"
+  name     = "${local.name_prefix}-rds-app-orp-static-${local.name_suffix}"
   comment  = "Minimal forwarding for static assets"
 
   cookies_config {

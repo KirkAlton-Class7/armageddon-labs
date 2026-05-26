@@ -60,3 +60,15 @@ variable "tgw_tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "app" {
+  type        = string
+  description = "Application name used for unique resource name prefixes."
+  default     = "rds-app-tgw"
+}
+
+variable "env" {
+  type        = string
+  description = "Environment name used for unique resource name prefixes."
+  default     = "dev"
+}

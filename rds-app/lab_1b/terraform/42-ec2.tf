@@ -31,7 +31,7 @@ resource "aws_instance" "public_app" {
 
 # Instance Profile
 resource "aws_iam_instance_profile" "get_db_secret" {
-  name = "get-db-secret-profile"
+  name = "${local.name_prefix}-get-db-secret-profile"
   role = aws_iam_role.public_app.name
 }
 

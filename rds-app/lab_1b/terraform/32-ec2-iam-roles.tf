@@ -1,6 +1,6 @@
 # IAM Role - Public App
 resource "aws_iam_role" "public_app" {
-  name               = "public-app-role-${local.name_suffix}"
+  name               = "${local.name_prefix}-public-app-role-${local.name_suffix}"
   assume_role_policy = data.aws_iam_policy_document.public_app_assume_role.json
   description        = "EC2 role that reads a db secret."
 

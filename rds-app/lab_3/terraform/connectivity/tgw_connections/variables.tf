@@ -9,7 +9,7 @@
 variable "app" {
   description = "Application name."
   type        = string
-  default     = "rds-app"
+  default     = "rds-app-tgw"
 }
 
 variable "env" {

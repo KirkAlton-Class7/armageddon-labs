@@ -71,3 +71,15 @@ variable "rds_app_public_alb_zone_id" {
   description = "ALB hosted zone ID."
   type        = string
 }
+
+variable "app" {
+  type        = string
+  description = "Application name used for unique resource name prefixes."
+  default     = "rds-app-dns"
+}
+
+variable "env" {
+  type        = string
+  description = "Environment name used for unique resource name prefixes."
+  default     = "dev"
+}

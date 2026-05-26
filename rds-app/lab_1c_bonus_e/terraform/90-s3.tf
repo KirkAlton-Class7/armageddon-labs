@@ -6,7 +6,7 @@
 resource "aws_s3_bucket" "alb_logs_bucket" {
   count = local.alb_log_mode ? 1 : 0
 
-  bucket = "alb-logs-${local.region}-${local.bucket_suffix}"
+  bucket = lower("${local.name_prefix}-alb-logs-${local.region}-${local.bucket_suffix}")
 
   force_destroy = true
 
@@ -65,7 +65,7 @@ data "aws_iam_policy_document" "rds_app_alb_logs" {
 resource "aws_s3_bucket" "waf_logs_bucket" {
   count = local.waf_log_mode.create_direct_resources ? 1 : 0 # Remember to use index when referencing a conditional resource
 
-  bucket = "aws-waf-logs-terraform-managed-bucket-${local.region}-${local.bucket_suffix}"
+  bucket = lower("${local.name_prefix}-aws-waf-logs-terraform-managed-bucket-${local.region}-${local.bucket_suffix}")
 
   force_destroy = true
 
@@ -96,7 +96,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "waf_logs_bucket" 
 resource "aws_s3_bucket" "waf_firehose_logs" {
   count = local.waf_log_mode.create_firehose_resources ? 1 : 0
 
-  bucket        = "aws-waf-logs-firehose-${local.region}-${local.bucket_suffix}"
+  bucket        = lower("${local.name_prefix}-aws-waf-logs-firehose-${local.region}-${local.bucket_suffix}")
   force_destroy = true
 
 }

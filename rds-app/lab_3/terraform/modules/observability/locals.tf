@@ -3,6 +3,9 @@
 # ----------------------------------------------------------------
 
 locals {
+  name_prefix   = var.name_prefix
+  name_suffix   = var.name_suffix
+  bucket_suffix = var.bucket_suffix
 
   # ----------------------------------------------------------------
   # WAF Log Destination Resolution

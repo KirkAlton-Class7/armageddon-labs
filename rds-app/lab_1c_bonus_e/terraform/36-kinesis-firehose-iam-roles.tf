@@ -1,7 +1,7 @@
 # IAM Role - Firehose Network Telemetry Role
 resource "aws_iam_role" "firehose_network_telemetry_role" {
   count              = local.waf_log_mode.create_firehose_resources ? 1 : 0
-  name               = "firehose_network_telemetry_role"
+  name               = "${local.name_prefix}-firehose_network_telemetry_role"
   assume_role_policy = data.aws_iam_policy_document.firehose_network_telemetry_assume_role[0].json
 }
 

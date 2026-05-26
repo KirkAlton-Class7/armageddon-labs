@@ -6,7 +6,7 @@
 resource "aws_iam_policy" "ec2_read_cloudwatch_agent_config" {
   provider = aws.regional
 
-  name        = "read-cloudwatch-agent-config-${var.name_suffix}"
+  name        = "${local.name_prefix}-read-cloudwatch-agent-config-${var.name_suffix}"
   path        = "/"
   description = "Allows EC2 to read CloudWatch Agent Config File"
 
@@ -52,7 +52,7 @@ data "aws_iam_policy_document" "ec2_read_cloudwatch_agent_config" {
 resource "aws_iam_policy" "rds_enhanced_monitoring_role" {
   provider = aws.regional
 
-  name        = "rds-enhanced-monitoring-role-${var.name_suffix}"
+  name        = "${local.name_prefix}-rds-enhanced-monitoring-role-${var.name_suffix}"
   path        = "/"
   description = "Gives RDS permission to create CloudWatch log groups and streams, and write logs to them."
 
@@ -99,7 +99,7 @@ data "aws_iam_policy_document" "rds_enhanced_monitoring_role" {
 resource "aws_iam_policy" "vpc_flow_log_role" {
   provider = aws.regional
 
-  name   = "vpc-flow-log-role-policy"
+  name   = "${local.name_prefix}-vpc-flow-log-role-policy"
   policy = data.aws_iam_policy_document.vpc_flow_log_role.json
 
   tags = merge(

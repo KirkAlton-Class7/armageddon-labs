@@ -1,6 +1,6 @@
 # EC2 Public App Security Group
 resource "aws_security_group" "rds_app_ec2" {
-  name        = "rds-app-sg"
+  name        = "${local.name_prefix}-rds-app-sg"
   description = "Allow all internal inbound traffic for HTTP and SSH"
   vpc_id      = aws_vpc.main.id
 

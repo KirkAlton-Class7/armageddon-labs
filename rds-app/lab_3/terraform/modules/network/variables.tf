@@ -54,3 +54,15 @@ variable "demo_owner" {
   description = "Demo owner identifier."
   type        = string
 }
+
+variable "app" {
+  type        = string
+  description = "Application name used for unique resource name prefixes."
+  default     = "rds-app-net"
+}
+
+variable "env" {
+  type        = string
+  description = "Environment name used for unique resource name prefixes."
+  default     = "dev"
+}

@@ -1,6 +1,6 @@
 # IAM Role - VPC Flow Log
 resource "aws_iam_role" "vpc_flow_log_role" {
-  name               = "vpc-flow-log-role-${local.name_suffix}"
+  name               = "${local.name_prefix}-vpc-flow-log-role-${local.name_suffix}"
   assume_role_policy = data.aws_iam_policy_document.vpc_flow_log_assume_role.json
 }
 

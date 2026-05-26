@@ -58,3 +58,15 @@ variable "edge_auth_value" {
   type        = string
   sensitive   = true
 }
+
+variable "app" {
+  type        = string
+  description = "Application name used for unique resource name prefixes."
+  default     = "rds-app-edge"
+}
+
+variable "env" {
+  type        = string
+  description = "Environment name used for unique resource name prefixes."
+  default     = "dev"
+}

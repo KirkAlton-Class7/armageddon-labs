@@ -6,7 +6,7 @@
 resource "aws_lb" "rds_app_public_alb" {
   provider = aws.regional
 
-  name               = "rds-app-alb-${var.name_suffix}"
+  name               = "${local.name_prefix}-rds-app-alb-${var.name_suffix}"
   internal           = false
   load_balancer_type = "application"
   security_groups    = [var.alb_origin_sg_id]

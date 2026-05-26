@@ -6,7 +6,7 @@
 resource "aws_iam_role" "vpc_flow_log_role" {
   provider = aws.regional
 
-  name               = "vpc-flow-log-role-${var.name_suffix}"
+  name               = "${local.name_prefix}-vpc-flow-log-role-${var.name_suffix}"
   assume_role_policy = data.aws_iam_policy_document.vpc_flow_log_assume_role.json
 
   tags = merge(

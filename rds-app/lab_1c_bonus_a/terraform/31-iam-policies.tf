@@ -4,7 +4,7 @@
 
 # IAM Policy Object - SSM Agent Policy
 resource "aws_iam_policy" "ssm_agent_policy" {
-  name        = "SSMAgentPolicy"
+  name        = "${local.name_prefix}-SSMAgentPolicy"
   path        = "/"
   description = "Allow SSM Agent Permissions"
 
@@ -65,7 +65,7 @@ data "aws_iam_policy_document" "ssm_agent_policy" {
 
 # Allow EC2 to Access Amazon Linux Repo via VPC Endpoint
 resource "aws_iam_policy" "ec2_linux_repo_access" {
-  name   = "ec2-linux-repo-access-policy"
+  name   = "${local.name_prefix}-ec2-linux-repo-access-policy"
   policy = data.aws_iam_policy_document.ec2_linux_repo_access.json
 }
 data "aws_iam_policy_document" "ec2_linux_repo_access" {
@@ -82,7 +82,7 @@ data "aws_iam_policy_document" "ec2_linux_repo_access" {
 
 # IAM Policy Object - EC2 CloudWatch Logs Role
 resource "aws_iam_policy" "ec2_cloudwatch_logs_role" {
-  name   = "ec2-cloudwatch-logs-role-policy"
+  name   = "${local.name_prefix}-ec2-cloudwatch-logs-role-policy"
   policy = data.aws_iam_policy_document.ec2_cloudwatch_logs_role.json
 }
 
@@ -144,7 +144,7 @@ data "aws_iam_policy_document" "ec2_cloudwatch_logs_role" {
 
 # IAM Policy Object - Read DB Secret
 resource "aws_iam_policy" "read_db_secret" {
-  name        = "read-db-secret-${local.name_suffix}"
+  name        = "${local.name_prefix}-read-db-secret-${local.name_suffix}"
   path        = "/"
   description = "Read specific secret for db."
 
@@ -175,7 +175,7 @@ data "aws_iam_policy_document" "read_db_secret" {
 
 # IAM Policy Object - Read CloudWatch Agent Config File
 resource "aws_iam_policy" "read_cloudwatch_agent_config" {
-  name        = "read-cloudwatch-agent-config-${local.name_suffix}"
+  name        = "${local.name_prefix}-read-cloudwatch-agent-config-${local.name_suffix}"
   path        = "/"
   description = "Allows EC2 to read CloudWatch Agent Config File"
 
@@ -208,7 +208,7 @@ data "aws_iam_policy_document" "read_cloudwatch_agent_config" {
 
 # IAM Policy Object - Read DB Name Parameter
 resource "aws_iam_policy" "read_db_name_parameter" {
-  name        = "read-db-name-parameter-${local.name_suffix}"
+  name        = "${local.name_prefix}-read-db-name-parameter-${local.name_suffix}"
   path        = "/"
   description = "Allows EC2 to read DB name from SSM Parameter Store"
 
@@ -240,7 +240,7 @@ data "aws_iam_policy_document" "read_db_name_parameter" {
 
 # IAM Policy Object - Read DB Username Parameter
 resource "aws_iam_policy" "read_db_username_parameter" {
-  name        = "read-db-username-parameter-${local.name_suffix}"
+  name        = "${local.name_prefix}-read-db-username-parameter-${local.name_suffix}"
   path        = "/"
   description = "Allows EC2 to read DB username from SSM Parameter Store"
 
@@ -272,7 +272,7 @@ data "aws_iam_policy_document" "read_db_username_parameter" {
 
 # IAM Policy Object - Read DB Host Parameter
 resource "aws_iam_policy" "read_db_host_parameter" {
-  name        = "read-db-host-parameter-${local.name_suffix}"
+  name        = "${local.name_prefix}-read-db-host-parameter-${local.name_suffix}"
   path        = "/"
   description = "Allows EC2 to read DB host from SSM Parameter Store"
 
@@ -304,7 +304,7 @@ data "aws_iam_policy_document" "read_db_host_parameter" {
 
 # IAM Policy Object - Read DB Port Parameter
 resource "aws_iam_policy" "read_db_port_parameter" {
-  name        = "read-db-port-parameter-${local.name_suffix}"
+  name        = "${local.name_prefix}-read-db-port-parameter-${local.name_suffix}"
   path        = "/"
   description = "Allows EC2 to read DB port from SSM Parameter Store"
 
@@ -340,7 +340,7 @@ data "aws_iam_policy_document" "read_db_port_parameter" {
 
 # IAM Policy Object - RDS Enhanced Monitoring Role (CloudWatch)
 resource "aws_iam_policy" "rds_enhanced_monitoring_role" {
-  name        = "rds-enhanced-monitoring-role-${local.name_suffix}"
+  name        = "${local.name_prefix}-rds-enhanced-monitoring-role-${local.name_suffix}"
   path        = "/"
   description = "Gives RDS permission to create CloudWatch log groups and streams, and write logs to them."
 
@@ -376,7 +376,7 @@ data "aws_iam_policy_document" "rds_enhanced_monitoring_role" {
 
 # IAM Policy Object - VPC Flow Log
 resource "aws_iam_policy" "vpc_flow_log_role" {
-  name   = "vpc-flow-log-role-policy"
+  name   = "${local.name_prefix}-vpc-flow-log-role-policy"
   policy = data.aws_iam_policy_document.vpc_flow_log_role.json
 }
 

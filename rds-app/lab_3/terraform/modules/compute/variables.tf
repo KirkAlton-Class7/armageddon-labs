@@ -166,3 +166,15 @@ variable "ec2_vpc_endpoints_ready" {
   description = "Ensures VPC endpoints exist before compute."
   type        = list(string)
 }
+
+variable "app" {
+  type        = string
+  description = "Application name used for unique resource name prefixes."
+  default     = "rds-app-compute"
+}
+
+variable "env" {
+  type        = string
+  description = "Environment name used for unique resource name prefixes."
+  default     = "dev"
+}

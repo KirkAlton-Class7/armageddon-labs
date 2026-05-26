@@ -4,7 +4,7 @@
 
 # IAM Policy Object - Read DB Secret
 resource "aws_iam_policy" "read_db_secret" {
-  name        = "read-db-secret-${local.name_suffix}"
+  name        = "${local.name_prefix}-read-db-secret-${local.name_suffix}"
   path        = "/"
   description = "Read specific secret for db."
 

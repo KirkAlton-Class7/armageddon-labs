@@ -5,7 +5,7 @@
 resource "aws_cloudwatch_dashboard" "rds_app_dashboard" {
   provider = aws.regional
 
-  dashboard_name = "rds-app-dashboard"
+  dashboard_name = "${local.name_prefix}-rds-app-dashboard"
 
   dashboard_body = jsonencode({
     start          = "-PT6H"

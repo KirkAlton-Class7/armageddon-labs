@@ -6,7 +6,7 @@
 resource "aws_iam_role" "rds_app" {
   provider = aws.regional
 
-  name               = "rds-app-role-${var.name_suffix}"
+  name               = "${local.name_prefix}-rds-app-role-${var.name_suffix}"
   assume_role_policy = data.aws_iam_policy_document.rds_app_assume_role.json
   description        = "EC2 role that reads a db secret."
 

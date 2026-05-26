@@ -1,6 +1,6 @@
 # Public Application Load Balancer
 resource "aws_lb" "rds_app_public_alb" {
-  name               = "rds-app-alb"
+  name               = "${local.name_prefix}-rds-app-alb"
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb.id]

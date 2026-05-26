@@ -7,7 +7,7 @@ resource "aws_iam_role" "firehose_network_telemetry_role" {
   provider = aws.regional
 
   count              = var.waf_log_mode.create_firehose_resources ? 1 : 0
-  name               = "firehose-network-telemetry-role-${var.name_suffix}"
+  name               = "${local.name_prefix}-firehose-network-telemetry-role-${var.name_suffix}"
   assume_role_policy = data.aws_iam_policy_document.firehose_network_telemetry_assume_role[0].json
 
   tags = merge(

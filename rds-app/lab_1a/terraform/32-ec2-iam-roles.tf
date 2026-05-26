@@ -1,6 +1,6 @@
 # IAM Role - Read DB Secret
 resource "aws_iam_role" "read_db_secret" {
-  name               = "read-db-secret-role-${local.name_suffix}"
+  name               = "${local.name_prefix}-read-db-secret-role-${local.name_suffix}"
   assume_role_policy = data.aws_iam_policy_document.read_db_secret_assume_role.json
   description        = "EC2 role that reads a db secret."
 

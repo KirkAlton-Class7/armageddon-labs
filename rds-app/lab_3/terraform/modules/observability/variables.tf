@@ -142,3 +142,15 @@ variable "rds_app_waf_arn" {
   description = "ARN of the RDS app WAF web ACL."
   type        = string
 }
+
+variable "app" {
+  type        = string
+  description = "Application name used for unique resource name prefixes."
+  default     = "rds-app-obs"
+}
+
+variable "env" {
+  type        = string
+  description = "Environment name used for unique resource name prefixes."
+  default     = "dev"
+}

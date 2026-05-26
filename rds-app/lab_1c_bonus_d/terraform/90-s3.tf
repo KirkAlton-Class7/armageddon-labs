@@ -1,6 +1,6 @@
 # Terraform Managed S3 Bucket - Terraform Bucket
 resource "aws_s3_bucket" "terraform_bucket" {
-  bucket = "terraform-managed-bucket-${local.region}-${local.bucket_suffix}"
+  bucket = lower("${local.name_prefix}-terraform-managed-bucket-${local.region}-${local.bucket_suffix}")
 
   force_destroy = true
 

@@ -66,3 +66,9 @@ variable "alb_access_logs_prefix" {
   description = "S3 prefix for ALB access logs (NO leading or trailing slash)"
   default     = "alb-access-logs"
 }
+
+variable "app" {
+  type        = string
+  description = "Application name used for unique resource name prefixes."
+  default     = "rds-app-1c-d"
+}

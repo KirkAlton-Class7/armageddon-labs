@@ -1,6 +1,6 @@
 # IAM Role - RDS Monitoring Role (CloudWatch)
 resource "aws_iam_role" "rds_enhanced_monitoring_role" {
-  name               = "rds-enhanced-monitoring-role-${local.name_suffix}"
+  name               = "${local.name_prefix}-rds-enhanced-monitoring-role-${local.name_suffix}"
   assume_role_policy = data.aws_iam_policy_document.rds_enhanced_monitoring_assume_role.json
   description        = "EC2 role that retrieves db secret."
 

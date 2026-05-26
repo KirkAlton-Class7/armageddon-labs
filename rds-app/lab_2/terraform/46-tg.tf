@@ -6,7 +6,7 @@
 
 # RDS App ASG Target Group
 resource "aws_lb_target_group" "rds_app_asg_tg" {
-  name        = "rds-app-asg-tg"
+  name        = "${local.name_prefix}-rds-app-asg-tg"
   target_type = "instance"
   protocol    = "HTTP"
   port        = 80

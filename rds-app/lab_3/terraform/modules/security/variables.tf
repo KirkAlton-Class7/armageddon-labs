@@ -105,3 +105,15 @@ variable "waf_log_bucket_id" {
   description = "S3 bucket ID for WAF logs."
   type        = string
 }
+
+variable "app" {
+  type        = string
+  description = "Application name used for unique resource name prefixes."
+  default     = "rds-app-sec"
+}
+
+variable "env" {
+  type        = string
+  description = "Environment name used for unique resource name prefixes."
+  default     = "dev"
+}

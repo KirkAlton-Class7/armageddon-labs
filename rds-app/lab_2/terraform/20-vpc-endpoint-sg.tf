@@ -4,7 +4,7 @@
 
 # VPC EndpointSecurity Group
 resource "aws_security_group" "vpc_endpoints" {
-  name        = "vpc-endpoints-sg"
+  name        = "${local.name_prefix}-vpc-endpoints-sg"
   description = "Allow EC2 to reach VPC endpoints"
   vpc_id      = aws_vpc.main.id
 

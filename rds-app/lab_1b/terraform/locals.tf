@@ -1,4 +1,5 @@
 locals {
+  bucket_suffix = random_id.object_storage_suffix.hex
   # Account ID
   account_id = data.aws_caller_identity.current_account.account_id
 

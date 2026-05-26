@@ -6,7 +6,7 @@
 resource "aws_cloudwatch_log_metric_filter" "rds_app_to_lab_mysql_connection_failure" {
   provider = aws.regional
 
-  name           = "public-app-to-lab-mysql-connection-failure"
+  name           = "${local.name_prefix}-public-app-to-lab-mysql-connection-failure"
   log_group_name = aws_cloudwatch_log_group.vpc_flow_log.name
 
   pattern = <<PATTERN
@@ -27,7 +27,7 @@ resource "aws_cloudwatch_log_metric_filter" "rds_app_to_lab_mysql_connection_fai
 resource "aws_cloudwatch_metric_alarm" "rds_app_to_lab_mysql_connection_failure" {
   provider = aws.regional
 
-  alarm_name          = "rds-app-to-lab-mysql-connection-failure"
+  alarm_name          = "${local.name_prefix}-rds-app-to-lab-mysql-connection-failure"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = 2
   metric_name         = "RdsAppToLabMySqlConnectionFailure"
@@ -59,7 +59,7 @@ resource "aws_cloudwatch_log_metric_filter" "lab_mysql_auth_failure" {
   count    = var.enable_db_observability ? 1 : 0
   provider = aws.regional
 
-  name           = "lab-mysql-auth-failure"
+  name           = "${local.name_prefix}-lab-mysql-auth-failure"
   log_group_name = "/aws/rds/instance/${var.db_identifier}/error"
 
   pattern = "Access denied for user"
@@ -78,7 +78,7 @@ resource "aws_cloudwatch_log_metric_filter" "lab_mysql_auth_failure" {
 resource "aws_cloudwatch_metric_alarm" "alarm_lab_mysql_auth_failure" {
   provider = aws.regional
 
-  alarm_name          = "alarm-lab-mysql-auth-failure"
+  alarm_name          = "${local.name_prefix}-alarm-lab-mysql-auth-failure"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = 2
   metric_name         = "MySQLAuthFailure"
@@ -109,7 +109,7 @@ resource "aws_cloudwatch_metric_alarm" "alarm_lab_mysql_auth_failure" {
 resource "aws_cloudwatch_metric_alarm" "rds_app_alb_target_5xx_alarm" {
   provider = aws.regional
 
-  alarm_name          = "rds-app-alb-target-5xx"
+  alarm_name          = "${local.name_prefix}-rds-app-alb-target-5xx"
   comparison_operator = "GreaterThanOrEqualToThreshold"
 
   evaluation_periods = 2

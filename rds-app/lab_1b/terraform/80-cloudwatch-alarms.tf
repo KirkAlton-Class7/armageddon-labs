@@ -1,7 +1,7 @@
 # CloudWatch Alarm - Public App to MySQL Connection Failure
 # Metric
 resource "aws_cloudwatch_log_metric_filter" "public_app_to_lab_mysql_connection_failure" {
-  name           = "public-app-to-lab-mysql-connection-failure"
+  name           = "${local.name_prefix}-public-app-to-lab-mysql-connection-failure"
   log_group_name = aws_cloudwatch_log_group.vpc_flow_log.name
 
   pattern = <<PATTERN
@@ -15,7 +15,7 @@ resource "aws_cloudwatch_log_metric_filter" "public_app_to_lab_mysql_connection_
 }
 # Alarm
 resource "aws_cloudwatch_metric_alarm" "public_app_to_lab_mysql_connection_failure" {
-  alarm_name          = "public-app-to-lab-mysql-connection-failure"
+  alarm_name          = "${local.name_prefix}-public-app-to-lab-mysql-connection-failure"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = 2
   metric_name         = "PublicAppToLabMySqlConnectionFailure"
@@ -41,7 +41,7 @@ resource "aws_cloudwatch_metric_alarm" "public_app_to_lab_mysql_connection_failu
 # CloudWatch Alarm - LabMySQL Auth Failure
 # Metric
 resource "aws_cloudwatch_log_metric_filter" "lab_mysql_auth_failure" {
-  name           = "lab-mysql-auth-failure"
+  name           = "${local.name_prefix}-lab-mysql-auth-failure"
   log_group_name = "/aws/rds/instance/${aws_db_instance.lab_mysql.identifier}/error" # RDS creates and manages this log group, so use a direct string reference (or a data source), not a Terraform resource.
 
   pattern = "Access denied for user"
@@ -53,7 +53,7 @@ resource "aws_cloudwatch_log_metric_filter" "lab_mysql_auth_failure" {
 }
 # Alarm
 resource "aws_cloudwatch_metric_alarm" "alarm_lab_mysql_auth_failure" {
-  alarm_name          = "alarm-lab-mysql-auth-failure"
+  alarm_name          = "${local.name_prefix}-alarm-lab-mysql-auth-failure"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = 2
   metric_name         = "MySQLAuthFailure"

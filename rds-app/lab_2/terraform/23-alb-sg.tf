@@ -12,7 +12,7 @@ data "aws_ec2_managed_prefix_list" "cloudfront_origin_facing" {
 
 # Public Application Load Balancer Security Group
 resource "aws_security_group" "alb_origin" {
-  name        = "alb-sg"
+  name        = "${local.name_prefix}-alb-sg"
   description = "Allow HTTPS only from CloudFront origin-facing prefix list"
   vpc_id      = aws_vpc.main.id
 

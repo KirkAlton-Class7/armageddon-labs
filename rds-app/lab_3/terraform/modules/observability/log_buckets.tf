@@ -8,7 +8,7 @@ resource "aws_s3_bucket" "alb_logs_bucket" {
 
   count = var.alb_log_s3 ? 1 : 0
 
-  bucket        = "alb-logs-${var.context.region}-${var.bucket_suffix}"
+  bucket        = lower("${local.name_prefix}-alb-logs-${var.context.region}-${var.bucket_suffix}")
   force_destroy = true
 
   tags = {
@@ -75,7 +75,7 @@ resource "aws_s3_bucket" "waf_logs_bucket" {
   provider = aws.regional
 
   count         = var.waf_log_mode.create_direct_resources ? 1 : 0
-  bucket        = "aws-waf-logs-${var.context.region}-${var.bucket_suffix}"
+  bucket        = lower("${local.name_prefix}-aws-waf-logs-${var.context.region}-${var.bucket_suffix}")
   force_destroy = true
 
   tags = {
@@ -157,7 +157,7 @@ resource "aws_s3_bucket" "waf_firehose_logs" {
 
   count = var.waf_log_mode.create_firehose_resources ? 1 : 0
 
-  bucket        = "aws-waf-logs-firehose-${var.context.region}-${var.bucket_suffix}"
+  bucket        = lower("${local.name_prefix}-aws-waf-logs-firehose-${var.context.region}-${var.bucket_suffix}")
   force_destroy = true
 }
 

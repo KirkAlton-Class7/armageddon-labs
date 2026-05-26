@@ -6,7 +6,7 @@
 resource "aws_iam_policy" "lambda_firehose_network_telemetry_logs" {
   provider = aws.regional
 
-  name   = "lambda-firehose-network-telemetry-logs"
+  name   = "${local.name_prefix}-lambda-firehose-network-telemetry-logs"
   policy = data.aws_iam_policy_document.lambda_firehose_network_telemetry_logs.json
 
   tags = merge(

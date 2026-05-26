@@ -4,7 +4,7 @@
 
 # RDS Failure Alert
 resource "aws_sns_topic" "rds_failure_alert" {
-  name = "rds-failure-alert"
+  name = "${local.name_prefix}-rds-failure-alert"
 
   tags = {
     Name        = "rds-failure-alert"
@@ -30,7 +30,7 @@ resource "aws_sns_topic_subscription" "rds_failure_email_alert" {
 
 # RDS App to RDS Connection Failure Alert
 resource "aws_sns_topic" "app_to_rds_connection_failure_alert" {
-  name = "app-to-rds-connection-failure-alert"
+  name = "${local.name_prefix}-app-to-rds-connection-failure-alert"
 
   tags = {
     Name        = "app-to-rds-connection-failure-alert"
@@ -56,7 +56,7 @@ resource "aws_sns_topic_subscription" "app_to_rds_connection_failure_email_alert
 
 # Lab MySQL DB Auth Failure Alert
 resource "aws_sns_topic" "lab_mysql_auth_failure_alert" {
-  name = "lab-mysql-auth-failure-alert"
+  name = "${local.name_prefix}-lab-mysql-auth-failure-alert"
 
   tags = {
     Name        = "lab-mysql-auth-failure-alert"
@@ -82,7 +82,7 @@ resource "aws_sns_topic_subscription" "lab_mysql_auth_failure_email_alert" {
 
 # RDS App ALB Server Error Alert
 resource "aws_sns_topic" "rds_app_alb_server_error_alert" {
-  name = "rds-app-alb-server-error-alert"
+  name = "${local.name_prefix}-rds-app-alb-server-error-alert"
 
   tags = {
     Name        = "rds-app-alb-server-error-alert"

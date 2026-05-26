@@ -1,6 +1,6 @@
 # WAF Web ACL for RDS Application Load Balancer
 resource "aws_wafv2_web_acl" "rds_app" {
-  name        = "web-acl-rds-app-${local.name_suffix}"
+  name        = "${local.name_prefix}-web-acl-rds-app-${local.name_suffix}"
   description = "Common WAF Web ACL for regional resources"
   scope       = "REGIONAL"
 

@@ -6,7 +6,7 @@
 resource "aws_iam_policy" "ec2_linux_repo_access" {
   provider = aws.regional
 
-  name   = "ec2-linux-repo-access-policy"
+  name   = "${local.name_prefix}-ec2-linux-repo-access-policy"
   policy = data.aws_iam_policy_document.ec2_linux_repo_access.json
 
   tags = merge(
@@ -45,7 +45,7 @@ data "aws_iam_policy_document" "ec2_linux_repo_access" {
 resource "aws_iam_policy" "ec2_cloudwatch_agent_role" {
   provider = aws.regional
 
-  name   = "ec2-cloudwatch-agent-role"
+  name   = "${local.name_prefix}-ec2-cloudwatch-agent-role"
   policy = data.aws_iam_policy_document.ec2_cloudwatch_agent_role.json
 
   tags = merge(

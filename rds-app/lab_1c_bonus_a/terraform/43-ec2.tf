@@ -2,7 +2,7 @@
 
 # Instance Profile - RDS App
 resource "aws_iam_instance_profile" "rds_app" {
-  name = "rds-app-instance-profile"
+  name = "${local.name_prefix}-rds-app-instance-profile"
   role = aws_iam_role.rds_app.name
 
   tags = {

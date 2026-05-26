@@ -6,7 +6,7 @@
 resource "aws_cloudwatch_log_group" "vpc_flow_log" {
   provider = aws.regional
 
-  name              = "vpc-flow-log-${var.name_suffix}"
+  name              = "${local.name_prefix}-vpc-flow-log-${var.name_suffix}"
   retention_in_days = 1
 
   tags = {
@@ -27,7 +27,7 @@ resource "aws_cloudwatch_log_group" "vpc_flow_log" {
 resource "aws_cloudwatch_log_group" "rds_app_alb_server_error" {
   provider = aws.regional
 
-  name              = "rds-app-alb-server-error-${var.name_suffix}"
+  name              = "${local.name_prefix}-rds-app-alb-server-error-${var.name_suffix}"
   retention_in_days = 1
 
   tags = {
@@ -49,7 +49,7 @@ resource "aws_cloudwatch_log_group" "waf_logs" {
   provider = aws.regional
 
   count             = var.waf_log_mode.create_direct_resources ? 1 : 0
-  name              = "aws-waf-logs-${var.context.env}-${var.bucket_suffix}"
+  name              = "${local.name_prefix}-aws-waf-logs-${var.context.env}-${var.bucket_suffix}"
   retention_in_days = 1
 
   tags = {
@@ -71,7 +71,7 @@ resource "aws_cloudwatch_log_group" "waf_firehose_logs" {
   provider = aws.regional
 
   count             = var.waf_log_mode.create_firehose_resources ? 1 : 0
-  name              = "aws-waf-logs-firehose-${var.context.env}-${var.bucket_suffix}"
+  name              = "${local.name_prefix}-aws-waf-logs-firehose-${var.context.env}-${var.bucket_suffix}"
   retention_in_days = 1
 
   tags = {

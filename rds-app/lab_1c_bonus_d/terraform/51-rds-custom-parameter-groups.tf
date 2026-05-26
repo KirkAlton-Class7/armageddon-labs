@@ -1,6 +1,6 @@
 # Custom Parameter Groups - LabMySQL DB
 resource "aws_db_parameter_group" "lab_mysql_parameters" {
-  name   = "lab-mysql-parameters"
+  name   = "${local.name_prefix}-lab-mysql-parameters"
   family = "mysql8.0"
 
   parameter {

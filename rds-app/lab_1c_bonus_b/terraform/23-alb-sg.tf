@@ -1,6 +1,6 @@
 # Public Application Load Balancer Security Group
 resource "aws_security_group" "alb" {
-  name        = "alb-sg"
+  name        = "${local.name_prefix}-alb-sg"
   description = "Allow all inbound/outbound traffic for HTTP and HTTPS"
   vpc_id      = aws_vpc.main.id
 

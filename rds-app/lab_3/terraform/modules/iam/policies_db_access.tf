@@ -6,7 +6,7 @@
 resource "aws_iam_policy" "read_db_secret" {
   provider = aws.regional
 
-  name        = "read-db-secret-${var.name_suffix}"
+  name        = "${local.name_prefix}-read-db-secret-${var.name_suffix}"
   path        = "/"
   description = "Read specific secret for db."
 
@@ -48,7 +48,7 @@ data "aws_iam_policy_document" "read_db_secret" {
 resource "aws_iam_policy" "read_db_name_parameter" {
   provider = aws.regional
 
-  name        = "read-db-name-parameter-${var.name_suffix}"
+  name        = "${local.name_prefix}-read-db-name-parameter-${var.name_suffix}"
   path        = "/"
   description = "Allows EC2 to read DB name from SSM Parameter Store"
 
@@ -89,7 +89,7 @@ data "aws_iam_policy_document" "read_db_name_parameter" {
 resource "aws_iam_policy" "read_db_username_parameter" {
   provider = aws.regional
 
-  name        = "read-db-username-parameter-${var.name_suffix}"
+  name        = "${local.name_prefix}-read-db-username-parameter-${var.name_suffix}"
   path        = "/"
   description = "Allows EC2 to read DB username from SSM Parameter Store"
 
@@ -130,7 +130,7 @@ data "aws_iam_policy_document" "read_db_username_parameter" {
 resource "aws_iam_policy" "read_db_host_parameter" {
   provider = aws.regional
 
-  name        = "read-db-host-parameter-${var.name_suffix}"
+  name        = "${local.name_prefix}-read-db-host-parameter-${var.name_suffix}"
   path        = "/"
   description = "Allows EC2 to read DB host from SSM Parameter Store"
 
@@ -171,7 +171,7 @@ data "aws_iam_policy_document" "read_db_host_parameter" {
 resource "aws_iam_policy" "read_db_port_parameter" {
   provider = aws.regional
 
-  name        = "read-db-port-parameter-${var.name_suffix}"
+  name        = "${local.name_prefix}-read-db-port-parameter-${var.name_suffix}"
   path        = "/"
   description = "Allows EC2 to read DB port from SSM Parameter Store"
 

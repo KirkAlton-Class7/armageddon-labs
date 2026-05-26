@@ -9,7 +9,7 @@ data "aws_ssm_parameter" "golden_rds_app" {
 
 # Launch Template for RDS App Auto Scaling Group
 resource "aws_launch_template" "rds_app_ec2" {
-  name = "rds-app-asg-lt"
+  name = "${local.name_prefix}-rds-app-asg-lt"
   # image_id = "ami-0365298ecd8182a83" # Replace with the AMI for your Golden Image (AL2023).
   image_id = data.aws_ssm_parameter.golden_rds_app.value
 

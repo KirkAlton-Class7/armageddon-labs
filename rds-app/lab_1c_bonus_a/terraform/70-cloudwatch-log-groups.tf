@@ -1,6 +1,6 @@
 # CWL Group - VPC Traffic
 resource "aws_cloudwatch_log_group" "vpc_flow_log" {
-  name = "vpc-flow-log-${local.name_suffix}"
+  name = "${local.name_prefix}-vpc-flow-log-${local.name_suffix}"
 
   tags = {
     Name        = "vpc-flow-log"
