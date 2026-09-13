@@ -28,7 +28,7 @@ locals {
 
   # Naming helpers
   name_prefix   = "${local.app}-${local.env}"
-  name_suffix   = lower(random_string.suffix.result)
+  name_suffix   = random_string.suffix.result
   bucket_suffix = random_id.bucket_suffix.hex
 }
 

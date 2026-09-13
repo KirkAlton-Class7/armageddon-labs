@@ -2,6 +2,7 @@
 resource "random_string" "suffix" {
   length  = 5
   special = false
+  upper = false
 }
 
 # Shared random integer resource for deploying resources on a random subnet.
