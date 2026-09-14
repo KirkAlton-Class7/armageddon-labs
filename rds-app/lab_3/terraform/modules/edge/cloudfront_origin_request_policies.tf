@@ -11,7 +11,7 @@ data "aws_cloudfront_origin_request_policy" "all_viewer_except_host" {
 
 # Custom Origin Request Policy — Static Assets
 resource "aws_cloudfront_origin_request_policy" "static" {
-  name    = "${local.name_prefix}-rds-app-orp-static-${var.name_suffix}"
+  name    = "${local.name_prefix}-health-chart-orp-static-${var.name_suffix}"
   comment = "Minimal forwarding for static assets"
 
   cookies_config {

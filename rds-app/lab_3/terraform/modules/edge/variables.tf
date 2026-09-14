@@ -62,7 +62,7 @@ variable "edge_auth_value" {
 variable "app" {
   type        = string
   description = "Application name used for unique resource name prefixes."
-  default     = "rds-app-edge"
+  default     = "health-chart-edge"
 }
 
 variable "env" {

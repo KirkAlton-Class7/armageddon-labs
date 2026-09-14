@@ -22,36 +22,36 @@ output "rds_enhanced_monitoring_role_id" {
 }
 
 # ----------------------------------------------------------------
-# OUTPUTS — RDS App Role
+# OUTPUTS — Health Chart Role
 # ----------------------------------------------------------------
 
-output "rds_app_role_name" {
+output "health_chart_role_name" {
   description = "App IAM role name."
-  value       = aws_iam_role.rds_app.name
+  value       = aws_iam_role.health_chart.name
 }
 
-output "rds_app_role_arn" {
+output "health_chart_role_arn" {
   description = "App IAM role ARN."
-  value       = aws_iam_role.rds_app.arn
+  value       = aws_iam_role.health_chart.arn
 }
 
-output "rds_app_role_id" {
+output "health_chart_role_id" {
   description = "App IAM role ID."
-  value       = aws_iam_role.rds_app.id
+  value       = aws_iam_role.health_chart.id
 }
 
 # ----------------------------------------------------------------
 # OUTPUTS — Instance Profile
 # ----------------------------------------------------------------
 
-output "rds_app_instance_profile_name" {
+output "health_chart_instance_profile_name" {
   description = "Instance profile name."
-  value       = aws_iam_instance_profile.rds_app.name
+  value       = aws_iam_instance_profile.health_chart.name
 }
 
-output "rds_app_instance_profile_arn" {
+output "health_chart_instance_profile_arn" {
   description = "Instance profile ARN."
-  value       = aws_iam_instance_profile.rds_app.arn
+  value       = aws_iam_instance_profile.health_chart.arn
 }
 
 # ----------------------------------------------------------------

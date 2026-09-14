@@ -49,6 +49,6 @@ module "dns" {
   is_dns_writer               = var.is_dns_writer
 
   # Regional Origin (Tokyo ALB)
-  rds_app_public_alb_dns_name = data.terraform_remote_state.tokyo.outputs.rds_app_public_alb_dns_name
-  rds_app_public_alb_zone_id  = data.terraform_remote_state.tokyo.outputs.rds_app_public_alb_zone_id
+  health_chart_public_alb_dns_name = data.terraform_remote_state.tokyo.outputs.health_chart_public_alb_dns_name
+  health_chart_public_alb_zone_id  = data.terraform_remote_state.tokyo.outputs.health_chart_public_alb_zone_id
 }

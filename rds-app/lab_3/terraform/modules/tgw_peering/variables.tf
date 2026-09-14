@@ -85,7 +85,7 @@ variable "peer_vpc_cidr" {
 variable "app" {
   type        = string
   description = "Application name used for unique resource name prefixes."
-  default     = "rds-app-peer"
+  default     = "health-chart-peer"
 }
 
 variable "env" {

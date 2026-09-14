@@ -2,11 +2,11 @@
 # DATABASE — Parameter Groups (MySQL 8.0)
 # ----------------------------------------------------------------
 
-# Custom Parameter Groups - LabMySQL DB
-resource "aws_db_parameter_group" "lab_mysql_parameters" {
+# Custom Parameter Groups - Health Chart MySQL DB
+resource "aws_db_parameter_group" "health_chart_mysql_parameters" {
   provider = aws.regional
 
-  name   = "${var.name_prefix}-lab-mysql-parameters-${var.context.env}"
+  name   = "${var.name_prefix}-health-chart-mysql-parameters-${var.context.env}"
   family = "mysql8.0"
 
   parameter {
@@ -26,7 +26,7 @@ resource "aws_db_parameter_group" "lab_mysql_parameters" {
 
   tags = merge(
     {
-      Name        = "lab-mysql-parameters"
+      Name        = "health-chart-mysql-parameters"
       App         = "${var.context.app}"
       Environment = "${var.context.env}"
       Component   = "db-parameters"

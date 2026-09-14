@@ -3,10 +3,10 @@
 # ----------------------------------------------------------------
 
 # Public Application Load Balancer
-resource "aws_lb" "rds_app_public_alb" {
+resource "aws_lb" "health_chart_public_alb" {
   provider = aws.regional
 
-  name               = "${local.name_prefix}-rds-app-alb-${var.name_suffix}"
+  name               = "${substr(local.name_prefix, 0, 22)}-alb-${var.name_suffix}"
   internal           = false
   load_balancer_type = "application"
   security_groups    = [var.alb_origin_sg_id]
@@ -26,9 +26,9 @@ resource "aws_lb" "rds_app_public_alb" {
   }
 
   tags = {
-    Name        = "rds-app-alb"
+    Name        = "health-chart-alb"
     Component   = "load-balancing"
     Environment = "${var.context.env}"
-    Service     = "post-notes"
+    Service     = "health-chart"
   }
 }

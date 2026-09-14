@@ -15,7 +15,7 @@ variable "region" {
 variable "app" {
   description = "Application name."
   type        = string
-  default     = "rds-app-edge"
+  default     = "health-chart-edge"
 }
 
 variable "env" {

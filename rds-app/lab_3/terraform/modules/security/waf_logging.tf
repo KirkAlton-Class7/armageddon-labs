@@ -2,12 +2,12 @@
 # SECURITY — WAF Logging Configuration (Direct Delivery)
 # ----------------------------------------------------------------
 
-resource "aws_wafv2_web_acl_logging_configuration" "rds_app_waf_direct" {
+resource "aws_wafv2_web_acl_logging_configuration" "health_chart_waf_direct" {
   provider = aws.regional
 
   count = var.create_waf && var.waf_log_mode.create_direct_resources ? 1 : 0
 
-  resource_arn = aws_wafv2_web_acl.rds_app[0].arn
+  resource_arn = aws_wafv2_web_acl.health_chart[0].arn
 
   log_destination_configs = [
     var.waf_log_destination_arn
@@ -18,18 +18,18 @@ resource "aws_wafv2_web_acl_logging_configuration" "rds_app_waf_direct" {
 # The resource must be accessed by index:
 # If count = 0, the resource does not exist and direct indexing will fail.
 # Consider using try() to safely reference attributes when a resource is conditional.
-# try(aws_wafv2_web_acl_logging_configuration.rds_app_waf_direct[0].arn, null)
+# try(aws_wafv2_web_acl_logging_configuration.health_chart_waf_direct[0].arn, null)
 
 # ----------------------------------------------------------------
 # SECURITY — WAF Logging Configuration (Firehose Delivery)
 # ----------------------------------------------------------------
 
-resource "aws_wafv2_web_acl_logging_configuration" "rds_app_waf_firehose" {
+resource "aws_wafv2_web_acl_logging_configuration" "health_chart_waf_firehose" {
   provider = aws.regional
 
   count = var.create_waf && var.waf_log_mode.create_firehose_resources ? 1 : 0
 
-  resource_arn = aws_wafv2_web_acl.rds_app[0].arn
+  resource_arn = aws_wafv2_web_acl.health_chart[0].arn
 
   log_destination_configs = [
     var.waf_log_destination_arn
@@ -83,7 +83,7 @@ data "aws_iam_policy_document" "waf_logs_bucket_policy" {
     condition {
       test     = "ArnLike"
       variable = "aws:SourceArn"
-      values   = [aws_wafv2_web_acl.rds_app[0].arn]
+      values   = [aws_wafv2_web_acl.health_chart[0].arn]
     }
   }
 }

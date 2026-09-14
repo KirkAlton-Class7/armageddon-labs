@@ -95,7 +95,7 @@ variable "rds_failure_alert_topic_arn" {
 variable "app" {
   type        = string
   description = "Application name used for unique resource name prefixes."
-  default     = "rds-app-db"
+  default     = "health-chart-db"
 }
 
 variable "env" {

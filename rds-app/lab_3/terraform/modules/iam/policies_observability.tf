@@ -39,7 +39,7 @@ data "aws_iam_policy_document" "ec2_read_cloudwatch_agent_config" {
     ]
 
     resources = [
-      "arn:aws:ssm:${local.region}:${local.account_id}:parameter/rds-app/cloudwatch-agent/config-${var.name_suffix}"
+      "arn:aws:ssm:${local.region}:${local.account_id}:parameter/health-chart/cloudwatch-agent/config-${var.name_suffix}"
     ]
   }
 }

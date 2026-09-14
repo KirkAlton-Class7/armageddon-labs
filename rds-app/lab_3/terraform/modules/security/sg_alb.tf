@@ -52,5 +52,5 @@ resource "aws_vpc_security_group_egress_rule" "allow_all_outbound_ipv4_public_al
   ip_protocol                  = "tcp"
   from_port                    = 0     # FIXME
   to_port                      = 65535 # FIXME
-  referenced_security_group_id = aws_security_group.rds_app_asg.id
+  referenced_security_group_id = aws_security_group.health_chart_asg.id
 }

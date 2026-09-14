@@ -6,9 +6,9 @@
 # OUTPUTS — Security Groups
 # ----------------------------------------------------------------
 
-output "rds_app_asg_sg_id" {
+output "health_chart_asg_sg_id" {
   description = "ASG security group ID."
-  value       = aws_security_group.rds_app_asg.id
+  value       = aws_security_group.health_chart_asg.id
 }
 
 output "alb_origin_sg_id" {
@@ -38,12 +38,12 @@ output "waf_info" {
   description = "WAF Web ACL details."
 
   value = var.create_waf ? {
-    name  = aws_wafv2_web_acl.rds_app[0].name
-    arn   = aws_wafv2_web_acl.rds_app[0].arn
-    scope = aws_wafv2_web_acl.rds_app[0].scope
+    name  = aws_wafv2_web_acl.health_chart[0].name
+    arn   = aws_wafv2_web_acl.health_chart[0].arn
+    scope = aws_wafv2_web_acl.health_chart[0].scope
 
     rules = [
-      for rule in aws_wafv2_web_acl.rds_app[0].rule : {
+      for rule in aws_wafv2_web_acl.health_chart[0].rule : {
         name     = rule.name
         priority = rule.priority
         metric   = rule.visibility_config[0].metric_name
@@ -60,22 +60,22 @@ output "waf_info" {
 # OUTPUTS — WAF Identifiers
 # ----------------------------------------------------------------
 
-output "rds_app_waf_arn" {
+output "health_chart_waf_arn" {
   description = "WAF ARN."
-  value       = var.create_waf ? aws_wafv2_web_acl.rds_app[0].arn : null
+  value       = var.create_waf ? aws_wafv2_web_acl.health_chart[0].arn : null
 }
 
-output "rds_app_waf_id" {
+output "health_chart_waf_id" {
   description = "WAF ID."
-  value       = var.create_waf ? aws_wafv2_web_acl.rds_app[0].id : null
+  value       = var.create_waf ? aws_wafv2_web_acl.health_chart[0].id : null
 }
 
-output "rds_app_waf_name" {
+output "health_chart_waf_name" {
   description = "WAF name."
-  value       = var.create_waf ? aws_wafv2_web_acl.rds_app[0].name : null
+  value       = var.create_waf ? aws_wafv2_web_acl.health_chart[0].name : null
 }
 
-output "rds_app_waf_capacity" {
+output "health_chart_waf_capacity" {
   description = "WAF capacity units."
-  value       = var.create_waf ? aws_wafv2_web_acl.rds_app[0].capacity : null
+  value       = var.create_waf ? aws_wafv2_web_acl.health_chart[0].capacity : null
 }

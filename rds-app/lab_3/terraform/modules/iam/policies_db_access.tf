@@ -80,7 +80,7 @@ data "aws_iam_policy_document" "read_db_name_parameter" {
     ]
 
     resources = [
-      "arn:aws:ssm:${local.region}:${local.account_id}:parameter/lab/rds/mysql/db-name-${var.name_suffix}"
+      "arn:aws:ssm:${local.region}:${local.account_id}:parameter/lab/health-chart/mysql/db-name-${var.name_suffix}"
     ]
   }
 }
@@ -121,7 +121,7 @@ data "aws_iam_policy_document" "read_db_username_parameter" {
     ]
 
     resources = [
-      "arn:aws:ssm:${local.region}:${var.account_id}:parameter/lab/rds/mysql/db-username-${var.name_suffix}"
+      "arn:aws:ssm:${local.region}:${var.account_id}:parameter/lab/health-chart/mysql/db-username-${var.name_suffix}"
     ]
   }
 }
@@ -162,7 +162,7 @@ data "aws_iam_policy_document" "read_db_host_parameter" {
     ]
 
     resources = [
-      "arn:aws:ssm:${local.region}:${var.account_id}:parameter/lab/rds/mysql/db-host-${var.name_suffix}"
+      "arn:aws:ssm:${local.region}:${var.account_id}:parameter/lab/health-chart/mysql/db-host-${var.name_suffix}"
     ]
   }
 }
@@ -203,7 +203,7 @@ data "aws_iam_policy_document" "read_db_port_parameter" {
     ]
 
     resources = [
-      "arn:aws:ssm:${local.region}:${var.account_id}:parameter/lab/rds/mysql/db-port-${var.name_suffix}"
+      "arn:aws:ssm:${local.region}:${var.account_id}:parameter/lab/health-chart/mysql/db-port-${var.name_suffix}"
     ]
   }
 }

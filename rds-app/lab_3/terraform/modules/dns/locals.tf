@@ -15,7 +15,7 @@ locals {
 
   route53_zone_id = coalesce(
     try(aws_route53_zone.terraform_managed_zone[0].zone_id, null),
-    data.aws_route53_zone.rds_app_zone[0].zone_id,
+    data.aws_route53_zone.health_chart_zone[0].zone_id,
     null
   )
 }

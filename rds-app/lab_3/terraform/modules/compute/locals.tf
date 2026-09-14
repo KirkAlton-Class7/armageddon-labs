@@ -10,13 +10,20 @@ locals {
   # TEMPLATES — User Data & Agent Config
   # ----------------------------------------------------------------
 
+  # Clinician application source is stored independently of infrastructure templates.
+  app_assets = {
+    for filename in ["app.py", "templates/index.html", "static/style.css", "static/app.js"] :
+    filename => file("${path.module}/../../../app/${filename}")
+  }
+
   # EC2 user data for app instances
-  rds_app_user_data = templatefile(
-    "${path.module}/templates/1c_user_data.sh.tpl",
+  health_chart_user_data = templatefile(
+    "${path.module}/templates/health-chart-user-data.sh.tpl",
     {
       region      = var.context.region,
       secret_id   = var.db_secret_arn,
       name_suffix = var.name_suffix
+      app_assets  = local.app_assets
     }
   )
 
@@ -35,5 +42,5 @@ locals {
   # Convert set → list and select first validation option
   # Root + wildcard share validation → ensures deterministic plan
   # https://fivexl.io/blog/aws_acm_certificate/
-  rds_app_certificate_validation_options = tolist(aws_acm_certificate.rds_app_cert.domain_validation_options)[0]
+  health_chart_certificate_validation_options = tolist(aws_acm_certificate.health_chart_cert.domain_validation_options)[0]
 }

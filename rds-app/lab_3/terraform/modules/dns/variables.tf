@@ -62,12 +62,12 @@ variable "dns_context" {
 # DNS — ALB Origin
 # ----------------------------------------------------------------
 
-variable "rds_app_public_alb_dns_name" {
+variable "health_chart_public_alb_dns_name" {
   description = "ALB DNS name."
   type        = string
 }
 
-variable "rds_app_public_alb_zone_id" {
+variable "health_chart_public_alb_zone_id" {
   description = "ALB hosted zone ID."
   type        = string
 }
@@ -75,7 +75,7 @@ variable "rds_app_public_alb_zone_id" {
 variable "app" {
   type        = string
   description = "Application name used for unique resource name prefixes."
-  default     = "rds-app-dns"
+  default     = "health-chart-dns"
 }
 
 variable "env" {

@@ -1,18 +1,18 @@
 # ----------------------------------------------------------------
-# LOAD BALANCING — ALB Listeners (RDS App Public ALB)
+# LOAD BALANCING — ALB Listeners (Health Chart Public ALB)
 # ----------------------------------------------------------------
 
 # HTTP Listener on Port 80 - Redirects to HTTPS on Port 443
-resource "aws_lb_listener" "rds_app_http_80" {
-  load_balancer_arn = aws_lb.rds_app_public_alb.arn
+resource "aws_lb_listener" "health_chart_http_80" {
+  load_balancer_arn = aws_lb.health_chart_public_alb.arn
   protocol          = "HTTP"
   port              = "80"
 
   tags = {
-    Name        = "rds-app-http-80-listener"
+    Name        = "health-chart-http-80-listener"
     Component   = "load-balancing"
     Environment = "${var.context.env}"
-    Service     = "post-notes"
+    Service     = "health-chart"
   }
 
   default_action {
@@ -25,28 +25,28 @@ resource "aws_lb_listener" "rds_app_http_80" {
     }
   }
   # depends_on = [
-  #   aws_acm_certificate_validation.rds_app_cert
+  #   aws_acm_certificate_validation.health_chart_cert
   #   ]
 }
 
-# HTTPS Listener on Port 443 - Forwards to RDS App ASG Target Group
-resource "aws_lb_listener" "rds_app_https_443" {
-  load_balancer_arn = aws_lb.rds_app_public_alb.arn
+# HTTPS Listener on Port 443 - Forwards to Health Chart ASG Target Group
+resource "aws_lb_listener" "health_chart_https_443" {
+  load_balancer_arn = aws_lb.health_chart_public_alb.arn
   protocol          = "HTTPS"
   port              = 443
   ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-2021-06" # Newer SSL Policy. ELBSecurityPolicy-2016-08 is outdated; legacy support"
-  certificate_arn   = aws_acm_certificate.rds_app_cert.arn
+  certificate_arn   = aws_acm_certificate.health_chart_cert.arn
 
   tags = {
-    Name        = "rds-app-https-443-listener"
+    Name        = "health-chart-https-443-listener"
     Component   = "load-balancing"
     Environment = "${var.context.env}"
-    Service     = "post-notes"
+    Service     = "health-chart"
   }
 
   default_action {
     type             = "forward"
-    target_group_arn = aws_lb_target_group.rds_app_asg_tg.arn
+    target_group_arn = aws_lb_target_group.health_chart_asg_tg.arn
   }
 }
 
@@ -56,12 +56,12 @@ resource "aws_lb_listener" "rds_app_https_443" {
 
 # Allow Rule - Valid Edge Auth Header
 resource "aws_lb_listener_rule" "accept_edge_auth" {
-  listener_arn = aws_lb_listener.rds_app_https_443.arn
+  listener_arn = aws_lb_listener.health_chart_https_443.arn
   priority     = 10
 
   action {
     type             = "forward"
-    target_group_arn = aws_lb_target_group.rds_app_asg_tg.arn
+    target_group_arn = aws_lb_target_group.health_chart_asg_tg.arn
   }
 
   condition {
@@ -74,7 +74,7 @@ resource "aws_lb_listener_rule" "accept_edge_auth" {
 
 # Default Deny - Block Direct Origin Access
 resource "aws_lb_listener_rule" "default_deny" {
-  listener_arn = aws_lb_listener.rds_app_https_443.arn
+  listener_arn = aws_lb_listener.health_chart_https_443.arn
   priority     = 99
 
   action {

@@ -34,17 +34,17 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "alb_logs_bucket" 
 }
 
 # S3 Bucket Policy Object - ALB Logs
-resource "aws_s3_bucket_policy" "rds_app_alb_logs" {
+resource "aws_s3_bucket_policy" "health_chart_alb_logs" {
   provider = aws.regional
 
   count = var.alb_log_s3 ? 1 : 0
 
   bucket = aws_s3_bucket.alb_logs_bucket[0].id
-  policy = data.aws_iam_policy_document.rds_app_alb_logs[0].json
+  policy = data.aws_iam_policy_document.health_chart_alb_logs[0].json
 }
 
 # S3 Bucket Policy Data - ALB Logs
-data "aws_iam_policy_document" "rds_app_alb_logs" {
+data "aws_iam_policy_document" "health_chart_alb_logs" {
   provider = aws.regional
 
   count = var.alb_log_s3 ? 1 : 0
@@ -142,7 +142,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "waf_logs_bucket" 
 #     condition {
 #       test     = "ArnLike"
 #       variable = "aws:SourceArn"
-#       values   = [var.rds_app_waf_arn]
+#       values   = [var.health_chart_waf_arn]
 #     }
 #   }
 # }

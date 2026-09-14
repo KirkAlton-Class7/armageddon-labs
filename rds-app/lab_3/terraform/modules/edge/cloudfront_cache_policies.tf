@@ -18,7 +18,7 @@ data "aws_cloudfront_cache_policy" "use_origin_cache_control" {
 resource "aws_cloudfront_cache_policy" "cache_static" {
   provider = aws.edge
 
-  name    = "${local.name_prefix}-rds-app-cache-static-${var.name_suffix}"
+  name    = "${local.name_prefix}-health-chart-cache-static-${var.name_suffix}"
   comment = "Aggressive caching for /static/*"
 
   default_ttl = 86400

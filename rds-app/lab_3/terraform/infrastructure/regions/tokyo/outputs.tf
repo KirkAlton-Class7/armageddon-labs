@@ -37,19 +37,19 @@ output "application_access" {
   value = {
     application_url   = "" # FIXME
     cloudfront_domain = "" # FIXME
-    alb_dns_name      = module.compute.rds_app_public_alb_dns_name
+    alb_dns_name      = module.compute.health_chart_public_alb_dns_name
     database_endpoint = module.database.db_endpoint
   }
 }
 
-output "rds_app_public_alb_dns_name" {
+output "health_chart_public_alb_dns_name" {
   description = "DNS name of the public ALB used as the CloudFront origin."
-  value       = module.compute.rds_app_public_alb_dns_name
+  value       = module.compute.health_chart_public_alb_dns_name
 }
 
-output "rds_app_public_alb_zone_id" {
+output "health_chart_public_alb_zone_id" {
   description = "Hosted zone ID of the public ALB used for Route53 alias records."
-  value       = module.compute.rds_app_public_alb_zone_id
+  value       = module.compute.health_chart_public_alb_zone_id
 }
 
 output "zone_id" {
@@ -79,16 +79,16 @@ output "compute_capacity" {
   description = "Auto Scaling configuration."
 
   value = {
-    asg_name         = module.compute.rds_app_asg_name
-    desired_capacity = module.compute.rds_app_asg_desired_capacity
-    min_size         = module.compute.rds_app_asg_min_size
-    max_size         = module.compute.rds_app_asg_max_size
+    asg_name         = module.compute.health_chart_asg_name
+    desired_capacity = module.compute.health_chart_asg_desired_capacity
+    min_size         = module.compute.health_chart_asg_min_size
+    max_size         = module.compute.health_chart_asg_max_size
   }
 }
 
-output "rds_app_cert_arn" {
+output "health_chart_cert_arn" {
   description = "ACM certificate ARN used by the ALB."
-  value       = module.compute.rds_app_cert_arn
+  value       = module.compute.health_chart_cert_arn
 }
 
 # ----------------------------------------------------------------
@@ -106,8 +106,8 @@ output "infrastructure_summary" {
     private_app_subnets  = module.network.private_app_subnet_ids
     private_data_subnets = module.network.private_data_subnet_ids
 
-    alb_name      = module.compute.rds_app_public_alb_name
-    asg_name      = module.compute.rds_app_asg_name
+    alb_name      = module.compute.health_chart_public_alb_name
+    asg_name      = module.compute.health_chart_asg_name
     db_identifier = module.database.db_identifier
   }
 }
@@ -120,11 +120,11 @@ output "security_summary" {
   description = "Security configuration summary."
 
   value = {
-    waf_name     = module.security.rds_app_waf_name
-    waf_capacity = module.security.rds_app_waf_capacity
+    waf_name     = module.security.health_chart_waf_name
+    waf_capacity = module.security.health_chart_waf_capacity
 
     alb_security_group = module.security.alb_origin_sg_id
-    app_security_group = module.security.rds_app_asg_sg_id
+    app_security_group = module.security.health_chart_asg_sg_id
     db_security_group  = module.security.private_db_sg_id
   }
 }
@@ -168,14 +168,14 @@ output "waf_firehose_logs_bucket_arn" {
 # IAM — Shared Roles
 # ----------------------------------------------------------------
 
-output "rds_app_role_name" {
+output "health_chart_role_name" {
   description = "IAM role name for EC2 instances."
-  value       = module.iam.rds_app_role_name
+  value       = module.iam.health_chart_role_name
 }
 
-output "rds_app_instance_profile_name" {
+output "health_chart_instance_profile_name" {
   description = "IAM instance profile name."
-  value       = module.iam.rds_app_instance_profile_name
+  value       = module.iam.health_chart_instance_profile_name
 }
 
 output "vpc_flow_log_role_arn" {

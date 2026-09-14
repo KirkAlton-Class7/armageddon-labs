@@ -58,7 +58,7 @@ variable "demo_owner" {
 variable "app" {
   type        = string
   description = "Application name used for unique resource name prefixes."
-  default     = "rds-app-net"
+  default     = "health-chart-net"
 }
 
 variable "env" {

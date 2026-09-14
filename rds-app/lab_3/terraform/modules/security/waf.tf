@@ -1,12 +1,12 @@
 # ----------------------------------------------------------------
 # WAF Web ACL for CloudFront (Edge Protection)
 # ----------------------------------------------------------------
-resource "aws_wafv2_web_acl" "rds_app" {
+resource "aws_wafv2_web_acl" "health_chart" {
   provider = aws.regional
 
   count = var.create_waf ? 1 : 0
 
-  name        = "${local.name_prefix}-web-acl-rds-app-${var.name_suffix}"
+  name        = "${local.name_prefix}-web-acl-health-chart-${var.name_suffix}"
   description = "WAF Web ACL for CloudFront resources"
   scope       = "CLOUDFRONT"
 
@@ -84,13 +84,13 @@ resource "aws_wafv2_web_acl" "rds_app" {
 
   visibility_config {
     cloudwatch_metrics_enabled = true
-    metric_name                = "waf-rds-app"
+    metric_name                = "waf-health-chart"
     sampled_requests_enabled   = true
   }
 
   tags = merge(
     {
-      Name      = "waf-rds-app"
+      Name      = "waf-health-chart"
       Component = "security-edge"
       Scope     = "cloudfront"
       DataClass = "confidential"

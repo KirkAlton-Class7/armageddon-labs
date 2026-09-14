@@ -23,15 +23,15 @@ resource "aws_cloudwatch_log_group" "vpc_flow_log" {
 # OBSERVABILITY — CloudWatch Log Groups (Application / ALB)
 # ----------------------------------------------------------------
 
-# CloudWatch Log Group - RDS App ALB Logs
-resource "aws_cloudwatch_log_group" "rds_app_alb_server_error" {
+# CloudWatch Log Group - Health Chart ALB Logs
+resource "aws_cloudwatch_log_group" "health_chart_alb_server_error" {
   provider = aws.regional
 
-  name              = "${local.name_prefix}-rds-app-alb-server-error-${var.name_suffix}"
+  name              = "${local.name_prefix}-health-chart-alb-server-error-${var.name_suffix}"
   retention_in_days = 1
 
   tags = {
-    Name        = "rds-app-alb-server-error"
+    Name        = "health-chart-alb-server-error"
     App         = var.context.app
     Environment = var.context.env
     Component   = "logs-alb"

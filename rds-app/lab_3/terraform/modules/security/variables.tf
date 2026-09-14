@@ -109,7 +109,7 @@ variable "waf_log_bucket_id" {
 variable "app" {
   type        = string
   description = "Application name used for unique resource name prefixes."
-  default     = "rds-app-sec"
+  default     = "health-chart-sec"
 }
 
 variable "env" {

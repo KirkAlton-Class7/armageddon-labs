@@ -4,11 +4,11 @@
 
 # Target Group Configurations
 
-# RDS App ASG Target Group
-resource "aws_lb_target_group" "rds_app_asg_tg" {
+# Health Chart ASG Target Group
+resource "aws_lb_target_group" "health_chart_asg_tg" {
   provider = aws.regional
 
-  name        = "${local.name_prefix}-rds-app-asg-tg"
+  name        = "${substr(local.name_prefix, 0, 22)}-tg-${var.name_suffix}"
   target_type = "instance"
   protocol    = "HTTP"
   port        = 80
@@ -22,7 +22,7 @@ resource "aws_lb_target_group" "rds_app_asg_tg" {
     enabled             = true
     healthy_threshold   = 3
     interval            = 30
-    path                = "/"
+    path                = "/health"
     protocol            = "HTTP"
     port                = "80"
     timeout             = 6
@@ -30,10 +30,10 @@ resource "aws_lb_target_group" "rds_app_asg_tg" {
   }
 
   tags = {
-    Name        = "rds-app-asg-tg"
+    Name        = "health-chart-asg-tg"
     App         = "${var.context.app}"
     Environment = "${var.context.env}"
-    Service     = "post-notes"
+    Service     = "health-chart"
     Component   = "load-balancing"
     Scope       = "frontend"
   }

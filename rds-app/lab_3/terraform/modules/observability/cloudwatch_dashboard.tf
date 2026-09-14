@@ -1,11 +1,11 @@
 # ----------------------------------------------------------------
-# OBSERVABILITY — CloudWatch Dashboard (RDS App Stack)
+# OBSERVABILITY — CloudWatch Dashboard (Health Chart Stack)
 # ----------------------------------------------------------------
 
-resource "aws_cloudwatch_dashboard" "rds_app_dashboard" {
+resource "aws_cloudwatch_dashboard" "health_chart_dashboard" {
   provider = aws.regional
 
-  dashboard_name = "${local.name_prefix}-rds-app-dashboard"
+  dashboard_name = "${local.name_prefix}-health-chart-dashboard"
 
   dashboard_body = jsonencode({
     start          = "-PT6H"
@@ -29,8 +29,8 @@ resource "aws_cloudwatch_dashboard" "rds_app_dashboard" {
               [
                 "AWS/ApplicationELB",
                 "RequestCount",
-                "TargetGroup", var.rds_app_asg_tg_arn_suffix,
-                "LoadBalancer", var.rds_app_public_alb_arn_suffix
+                "TargetGroup", var.health_chart_asg_tg_arn_suffix,
+                "LoadBalancer", var.health_chart_public_alb_arn_suffix
               ]
             ]
 
@@ -55,7 +55,7 @@ resource "aws_cloudwatch_dashboard" "rds_app_dashboard" {
               [
                 "AWS/EC2",
                 "CPUUtilization",
-                "AutoScalingGroupName", var.rds_app_asg_name
+                "AutoScalingGroupName", var.health_chart_asg_name
               ]
             ]
 
@@ -110,8 +110,8 @@ resource "aws_cloudwatch_dashboard" "rds_app_dashboard" {
               [
                 "AWS/ApplicationELB",
                 "HTTPCode_Target_5XX_Count",
-                "LoadBalancer", var.rds_app_public_alb_arn_suffix,
-                "TargetGroup", var.rds_app_asg_tg_arn_suffix
+                "LoadBalancer", var.health_chart_public_alb_arn_suffix,
+                "TargetGroup", var.health_chart_asg_tg_arn_suffix
               ]
             ]
 
@@ -143,11 +143,11 @@ resource "aws_cloudwatch_dashboard" "rds_app_dashboard" {
 
 
 # # ----------------------------------------------------------------
-# # OBSERVABILITY — CloudWatch Dashboard (RDS App Stack)
+# # OBSERVABILITY — CloudWatch Dashboard (Health Chart Stack)
 # # ----------------------------------------------------------------
 
-# resource "aws_cloudwatch_dashboard" "rds_app_dashboard" {
-#   dashboard_name = "rds-app-dashboard"
+# resource "aws_cloudwatch_dashboard" "health_chart_dashboard" {
+#   dashboard_name = "health-chart-dashboard"
 
 #   dashboard_body = jsonencode({
 #     start          = "-PT6H"
@@ -172,8 +172,8 @@ resource "aws_cloudwatch_dashboard" "rds_app_dashboard" {
 #               "RequestCount",       # Metric Name
 
 #               # Dimensions
-#               "TargetGroup", var.rds_app_asg_tg_arn_suffix,
-#               "LoadBalancer", var.rds_app_public_alb_arn_suffix
+#               "TargetGroup", var.health_chart_asg_tg_arn_suffix,
+#               "LoadBalancer", var.health_chart_public_alb_arn_suffix
 #             ]
 #           ]
 
@@ -198,7 +198,7 @@ resource "aws_cloudwatch_dashboard" "rds_app_dashboard" {
 #               "AWS/EC2",
 #               "CPUUtilization",
 
-#               "AutoScalingGroupName", var.rds_app_asg_name
+#               "AutoScalingGroupName", var.health_chart_asg_name
 #             ]
 #           ]
 
@@ -256,8 +256,8 @@ resource "aws_cloudwatch_dashboard" "rds_app_dashboard" {
 #               "BlockedRequests",
 
 
-#               #"WebACL", var.rds_app_waf_name, # TODO # FIXME
-#               "WebACL", tostring(try(var.rds_app_waf_name, "")),
+#               #"WebACL", var.health_chart_waf_name, # TODO # FIXME
+#               "WebACL", tostring(try(var.health_chart_waf_name, "")),
 #               "Region", "Global",
 #               "Rule", "ALL"
 #             ]
@@ -282,8 +282,8 @@ resource "aws_cloudwatch_dashboard" "rds_app_dashboard" {
 #               "AWS/ApplicationELB",
 #               "HTTPCode_Target_5XX_Count",
 
-#               "LoadBalancer", var.rds_app_public_alb_arn_suffix,
-#               "TargetGroup", var.rds_app_asg_tg_arn_suffix,
+#               "LoadBalancer", var.health_chart_public_alb_arn_suffix,
+#               "TargetGroup", var.health_chart_asg_tg_arn_suffix,
 #               {
 #                 stat  = "Sum",
 #                 label = "Target 5xx (App)"
@@ -293,7 +293,7 @@ resource "aws_cloudwatch_dashboard" "rds_app_dashboard" {
 #               "AWS/ApplicationELB",
 #               "HTTPCode_ELB_5XX_Count",
 
-#               "LoadBalancer", var.rds_app_public_alb_arn_suffix,
+#               "LoadBalancer", var.health_chart_public_alb_arn_suffix,
 #               {
 #                 stat  = "Sum",
 #                 label = "ELB 5xx (Infra)"
@@ -344,7 +344,7 @@ resource "aws_cloudwatch_dashboard" "rds_app_dashboard" {
 #         properties = {
 #           title = "ALB Target 5xx Alarm"
 #           alarms = [
-#             aws_cloudwatch_metric_alarm.rds_app_alb_target_5xx_alarm.arn
+#             aws_cloudwatch_metric_alarm.health_chart_alb_target_5xx_alarm.arn
 #           ]
 #         }
 #       },
@@ -359,7 +359,7 @@ resource "aws_cloudwatch_dashboard" "rds_app_dashboard" {
 
 #         properties = {
 #           title  = "App → MySQL Connection Failures"
-#           alarms = [aws_cloudwatch_metric_alarm.rds_app_to_lab_mysql_connection_failure.arn]
+#           alarms = [aws_cloudwatch_metric_alarm.health_chart_to_health_chart_mysql_connection_failure.arn]
 #         }
 #       },
 #       {
@@ -371,7 +371,7 @@ resource "aws_cloudwatch_dashboard" "rds_app_dashboard" {
 
 #         properties = {
 #           title  = "DB Auth Failures"
-#           alarms = [aws_cloudwatch_metric_alarm.alarm_lab_mysql_auth_failure.arn]
+#           alarms = [aws_cloudwatch_metric_alarm.alarm_health_chart_mysql_auth_failure.arn]
 #         }
 #       }
 #     ]

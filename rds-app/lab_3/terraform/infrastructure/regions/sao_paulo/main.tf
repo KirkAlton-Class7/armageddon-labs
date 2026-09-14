@@ -156,12 +156,12 @@ module "compute" {
   vpc_id = module.network.vpc_id
 
   # Security Groups
-  rds_app_asg_sg_id = module.security.rds_app_asg_sg_id
-  alb_origin_sg_id  = module.security.alb_origin_sg_id
+  health_chart_asg_sg_id = module.security.health_chart_asg_sg_id
+  alb_origin_sg_id       = module.security.alb_origin_sg_id
 
   # IAM Roles
-  iam_role_rds_app_name         = data.terraform_remote_state.tokyo.outputs.rds_app_role_name
-  rds_app_instance_profile_name = data.terraform_remote_state.tokyo.outputs.rds_app_instance_profile_name
+  iam_role_health_chart_name         = data.terraform_remote_state.tokyo.outputs.health_chart_role_name
+  health_chart_instance_profile_name = data.terraform_remote_state.tokyo.outputs.health_chart_instance_profile_name
   # Network Subnets
   public_subnet_ids      = module.network.public_subnet_ids
   private_app_subnet_ids = module.network.private_app_subnet_ids
@@ -185,10 +185,10 @@ module "compute" {
   ec2_vpc_endpoints_ready = module.network.ec2_vpc_endpoints_ready
 
   # AMI ID
-  ami_id = data.aws_ssm_parameter.golden_rds_app.value
+  ami_id = data.aws_ssm_parameter.golden_health_chart.value
 
   # Certificate Validation — Regional TLS (ALB)
-  #rds_app_cert_validation_fqdns = module.compute.rds_app_cert_validation_fqdns
+  #health_chart_cert_validation_fqdns = module.compute.health_chart_cert_validation_fqdns
 }
 
 
@@ -217,8 +217,8 @@ module "dns" {
   is_dns_writer               = var.is_dns_writer
 
   # ALB (Origin)
-  rds_app_public_alb_dns_name = module.compute.alb_dns_name
-  rds_app_public_alb_zone_id  = module.compute.alb_zone_id
+  health_chart_public_alb_dns_name = module.compute.alb_dns_name
+  health_chart_public_alb_zone_id  = module.compute.alb_zone_id
 }
 
 # ----------------------------------------------------------------
@@ -251,14 +251,14 @@ module "observability" {
   db_identifier           = data.terraform_remote_state.tokyo.outputs.db_identifier
 
   # Compute Metrics
-  rds_app_public_alb_arn_suffix = module.compute.rds_app_public_alb_arn_suffix
-  rds_app_asg_tg_arn_suffix     = module.compute.rds_app_asg_tg_arn_suffix
-  rds_app_asg_name              = module.compute.rds_app_asg_name
+  health_chart_public_alb_arn_suffix = module.compute.health_chart_public_alb_arn_suffix
+  health_chart_asg_tg_arn_suffix     = module.compute.health_chart_asg_tg_arn_suffix
+  health_chart_asg_name              = module.compute.health_chart_asg_name
 
   # WAF Integration
-  waf_log_mode     = local.waf_log_mode
-  rds_app_waf_name = module.security.rds_app_waf_name
-  rds_app_waf_arn  = module.security.rds_app_waf_arn
+  waf_log_mode          = local.waf_log_mode
+  health_chart_waf_name = module.security.health_chart_waf_name
+  health_chart_waf_arn  = module.security.health_chart_waf_arn
 
   # IAM Integration
   vpc_flow_log_role_arn = data.terraform_remote_state.tokyo.outputs.vpc_flow_log_role_arn

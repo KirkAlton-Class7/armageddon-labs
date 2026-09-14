@@ -2,12 +2,12 @@
 # DATABASE — RDS Instances (MySQL)
 # ----------------------------------------------------------------
 
-# DB - Lab-MySQL
-resource "aws_db_instance" "lab_mysql" {
+# DB - Health Chart MySQL
+resource "aws_db_instance" "health_chart_mysql" {
   provider = aws.regional
 
-  identifier             = "${local.name_prefix}-lab-mysql-${var.name_suffix}"
-  db_subnet_group_name   = aws_db_subnet_group.lab_mysql.name
+  identifier             = "${local.name_prefix}-health-chart-mysql-${var.name_suffix}"
+  db_subnet_group_name   = aws_db_subnet_group.health_chart_mysql.name
   vpc_security_group_ids = [var.private_db_sg_id]
 
   engine            = var.db_engine
@@ -22,15 +22,15 @@ resource "aws_db_instance" "lab_mysql" {
   monitoring_interval             = 60
   monitoring_role_arn             = var.rds_enhanced_monitoring_role_arn
 
-  parameter_group_name = aws_db_parameter_group.lab_mysql_parameters.name
+  parameter_group_name = aws_db_parameter_group.health_chart_mysql_parameters.name
   skip_final_snapshot  = true
 
   tags = merge(
     {
-      Name        = "lab-mysql"
+      Name        = "health-chart-mysql"
       App         = "${var.context.app}"
       Environment = "${var.context.env}"
-      Service     = "post-notes"
+      Service     = "health-chart"
       Component   = "data-db"
       Scope       = "backend"
       Engine      = var.db_engine

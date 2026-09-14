@@ -56,13 +56,13 @@ resource "aws_sns_topic_subscription" "app_to_rds_connection_failure_email_alert
 # OBSERVABILITY — Alerting SNS Topics (Database Authentication)
 # ----------------------------------------------------------------
 
-resource "aws_sns_topic" "lab_mysql_auth_failure_alert" {
+resource "aws_sns_topic" "health_chart_mysql_auth_failure_alert" {
   provider = aws.regional
 
-  name = "${local.name_prefix}-lab-mysql-auth-failure-alert"
+  name = "${local.name_prefix}-health-chart-mysql-auth-failure-alert"
 
   tags = {
-    Name        = "lab-mysql-auth-failure-alert"
+    Name        = "health-chart-mysql-auth-failure-alert"
     App         = "${var.context.app}"
     Environment = "${var.context.env}"
     Component   = "alert-db"
@@ -71,10 +71,10 @@ resource "aws_sns_topic" "lab_mysql_auth_failure_alert" {
   }
 }
 
-resource "aws_sns_topic_subscription" "lab_mysql_auth_failure_email_alert" {
+resource "aws_sns_topic_subscription" "health_chart_mysql_auth_failure_email_alert" {
   provider = aws.regional
 
-  topic_arn = aws_sns_topic.lab_mysql_auth_failure_alert.arn
+  topic_arn = aws_sns_topic.health_chart_mysql_auth_failure_alert.arn
   protocol  = "email"
   endpoint  = "email@icloud.com"
 }
@@ -83,13 +83,13 @@ resource "aws_sns_topic_subscription" "lab_mysql_auth_failure_email_alert" {
 # OBSERVABILITY — Alerting SNS Topics (Application Load Balancer Errors)
 # ----------------------------------------------------------------
 
-resource "aws_sns_topic" "rds_app_alb_server_error_alert" {
+resource "aws_sns_topic" "health_chart_alb_server_error_alert" {
   provider = aws.regional
 
-  name = "${local.name_prefix}-rds-app-alb-server-error-alert"
+  name = "${local.name_prefix}-health-chart-alb-server-error-alert"
 
   tags = {
-    Name        = "rds-app-alb-server-error-alert"
+    Name        = "health-chart-alb-server-error-alert"
     App         = "${var.context.app}"
     Environment = "${var.context.env}"
     Component   = "alert-alb"
@@ -101,7 +101,7 @@ resource "aws_sns_topic" "rds_app_alb_server_error_alert" {
 resource "aws_sns_topic_subscription" "app_alb_server_error_email_alert" {
   provider = aws.regional
 
-  topic_arn = aws_sns_topic.rds_app_alb_server_error_alert.arn
+  topic_arn = aws_sns_topic.health_chart_alb_server_error_alert.arn
   protocol  = "email"
   endpoint  = "email@icloud.com"
 }

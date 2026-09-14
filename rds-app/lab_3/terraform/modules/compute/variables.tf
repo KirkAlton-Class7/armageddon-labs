@@ -87,12 +87,12 @@ variable "edge_auth_value" {
 # IAM — Roles & Instance Profiles
 # ----------------------------------------------------------------
 
-variable "iam_role_rds_app_name" {
+variable "iam_role_health_chart_name" {
   description = "IAM role name for app instances."
   type        = string
 }
 
-variable "rds_app_instance_profile_name" {
+variable "health_chart_instance_profile_name" {
   description = "Instance profile name."
   type        = string
 }
@@ -101,7 +101,7 @@ variable "rds_app_instance_profile_name" {
 # SECURITY GROUPS — Access Control
 # ----------------------------------------------------------------
 
-variable "rds_app_asg_sg_id" {
+variable "health_chart_asg_sg_id" {
   description = "Security group for ASG instances."
   type        = string
 }
@@ -170,7 +170,7 @@ variable "ec2_vpc_endpoints_ready" {
 variable "app" {
   type        = string
   description = "Application name used for unique resource name prefixes."
-  default     = "rds-app-compute"
+  default     = "health-chart-compute"
 }
 
 variable "env" {

@@ -64,7 +64,7 @@ variable "tgw_tags" {
 variable "app" {
   type        = string
   description = "Application name used for unique resource name prefixes."
-  default     = "rds-app-tgw"
+  default     = "health-chart-tgw"
 }
 
 variable "env" {

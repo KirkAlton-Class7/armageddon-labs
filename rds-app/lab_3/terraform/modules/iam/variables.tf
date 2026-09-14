@@ -93,7 +93,7 @@ variable "waf_log_mode" {
 variable "app" {
   type        = string
   description = "Application name used for unique resource name prefixes."
-  default     = "rds-app-iam"
+  default     = "health-chart-iam"
 }
 
 variable "env" {

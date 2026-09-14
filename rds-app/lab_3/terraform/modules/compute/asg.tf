@@ -1,18 +1,18 @@
 # ----------------------------------------------------------------
-# COMPUTE — Auto Scaling Group (RDS App)
+# COMPUTE — Auto Scaling Group (Health Chart)
 # ----------------------------------------------------------------
 
-# Auto Scaling Group for RDS App ASG
-resource "aws_autoscaling_group" "rds_app_asg" {
+# Auto Scaling Group for Health Chart ASG
+resource "aws_autoscaling_group" "health_chart_asg" {
   provider            = aws.regional
-  name                = "${local.name_prefix}-rds-app-asg"
+  name                = "${local.name_prefix}-health-chart-asg"
   vpc_zone_identifier = var.private_app_subnet_ids
 
   desired_capacity  = 2
   max_size          = 6
   min_size          = 2
   health_check_type = "ELB"
-  target_group_arns = [aws_lb_target_group.rds_app_asg_tg.arn]
+  target_group_arns = [aws_lb_target_group.health_chart_asg_tg.arn]
   force_delete      = true
 
   depends_on = [
@@ -20,7 +20,7 @@ resource "aws_autoscaling_group" "rds_app_asg" {
   ]
 
   launch_template {
-    id      = aws_launch_template.rds_app_asg.id
+    id      = aws_launch_template.health_chart_asg.id
     version = "$Latest"
   }
 
@@ -36,11 +36,11 @@ resource "aws_autoscaling_group" "rds_app_asg" {
 # ----------------------------------------------------------------
 
 # ASG Policy
-resource "aws_autoscaling_policy" "rds_app_asg" {
+resource "aws_autoscaling_policy" "health_chart_asg" {
   provider = aws.regional
 
-  name                      = "${local.name_prefix}-rds-app-asg-policy"
-  autoscaling_group_name    = aws_autoscaling_group.rds_app_asg.id
+  name                      = "${local.name_prefix}-health-chart-asg-policy"
+  autoscaling_group_name    = aws_autoscaling_group.health_chart_asg.id
   policy_type               = "TargetTrackingScaling"
   estimated_instance_warmup = 60
 

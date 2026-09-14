@@ -8,7 +8,7 @@
 
 output "rds_subnets" {
   description = "Subnet IDs for the RDS subnet group."
-  value       = aws_db_subnet_group.lab_mysql.subnet_ids
+  value       = aws_db_subnet_group.health_chart_mysql.subnet_ids
 }
 
 # ----------------------------------------------------------------
@@ -17,12 +17,12 @@ output "rds_subnets" {
 
 output "db_endpoint" {
   description = "RDS endpoint address."
-  value       = aws_db_instance.lab_mysql.endpoint
+  value       = aws_db_instance.health_chart_mysql.endpoint
 }
 
 output "db_identifier" {
   description = "RDS instance identifier."
-  value       = aws_db_instance.lab_mysql.identifier
+  value       = aws_db_instance.health_chart_mysql.identifier
 }
 
 # ----------------------------------------------------------------
@@ -31,5 +31,5 @@ output "db_identifier" {
 
 output "db_secret_arn" {
   description = "Secrets Manager ARN for DB credentials."
-  value       = aws_secretsmanager_secret.lab_rds_mysql.arn
+  value       = aws_secretsmanager_secret.health_chart_db_secret.arn
 }

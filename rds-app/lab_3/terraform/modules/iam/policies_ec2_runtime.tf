@@ -92,7 +92,7 @@ data "aws_iam_policy_document" "ec2_cloudwatch_agent_role" {
 
     resources = [
       "arn:aws:logs:${local.region}:${local.account_id}:log-group:*",
-      "arn:aws:logs:${local.region}:${local.account_id}:log-group:/aws/ec2/cloudwatch-agent/rds-app-${var.name_suffix}",
+      "arn:aws:logs:${local.region}:${local.account_id}:log-group:/aws/ec2/cloudwatch-agent/health-chart-${var.name_suffix}",
       "arn:aws:logs:${local.region}:${local.account_id}:log-group:/ec2-system-logs-${var.name_suffix}"
     ]
   }
@@ -110,7 +110,7 @@ data "aws_iam_policy_document" "ec2_cloudwatch_agent_role" {
 
     resources = [
       "arn:aws:logs:${local.region}:${local.account_id}:log-group:/ec2-system-logs-${var.name_suffix}:log-stream:*",
-      "arn:aws:logs:${local.region}:${local.account_id}:log-group:/aws/ec2/cloudwatch-agent/rds-app-${var.name_suffix}:log-stream:*"
+      "arn:aws:logs:${local.region}:${local.account_id}:log-group:/aws/ec2/cloudwatch-agent/health-chart-${var.name_suffix}:log-stream:*"
     ]
   }
 }

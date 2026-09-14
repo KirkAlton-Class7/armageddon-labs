@@ -2,20 +2,20 @@
 # EDGE — CloudFront Distribution
 # ----------------------------------------------------------------
 
-resource "aws_cloudfront_distribution" "rds_app" {
+resource "aws_cloudfront_distribution" "health_chart" {
   provider = aws.edge
 
   enabled             = true
   is_ipv6_enabled     = true
-  comment             = "rds-app-cloudfront-${var.name_suffix}"
+  comment             = "health-chart-cloudfront-${var.name_suffix}"
   default_root_object = ""
 
   depends_on = [
-    aws_acm_certificate_validation.rds_app_cf_cert
+    aws_acm_certificate_validation.health_chart_cf_cert
   ]
 
   origin {
-    origin_id   = "rds-app-alb-origin"
+    origin_id   = "health-chart-alb-origin"
     domain_name = "origin.${var.dns_context.root_domain}"
 
     custom_origin_config {
@@ -32,7 +32,7 @@ resource "aws_cloudfront_distribution" "rds_app" {
   }
 
   default_cache_behavior {
-    target_origin_id       = "rds-app-alb-origin"
+    target_origin_id       = "health-chart-alb-origin"
     viewer_protocol_policy = "redirect-to-https"
 
     allowed_methods = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
@@ -44,7 +44,7 @@ resource "aws_cloudfront_distribution" "rds_app" {
 
   ordered_cache_behavior {
     path_pattern           = "/api/public-feed"
-    target_origin_id       = "rds-app-alb-origin"
+    target_origin_id       = "health-chart-alb-origin"
     viewer_protocol_policy = "redirect-to-https"
 
     allowed_methods = ["GET", "HEAD"]
@@ -56,7 +56,7 @@ resource "aws_cloudfront_distribution" "rds_app" {
 
   ordered_cache_behavior {
     path_pattern           = "/api/*"
-    target_origin_id       = "rds-app-alb-origin"
+    target_origin_id       = "health-chart-alb-origin"
     viewer_protocol_policy = "redirect-to-https"
 
     allowed_methods = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
@@ -68,7 +68,7 @@ resource "aws_cloudfront_distribution" "rds_app" {
 
   ordered_cache_behavior {
     path_pattern           = "/static/*"
-    target_origin_id       = "rds-app-alb-origin"
+    target_origin_id       = "health-chart-alb-origin"
     viewer_protocol_policy = "redirect-to-https"
 
     allowed_methods = ["GET", "HEAD"]
@@ -80,14 +80,14 @@ resource "aws_cloudfront_distribution" "rds_app" {
   }
 
   # viewer_certificate {
-  #   acm_certificate_arn      = aws_acm_certificate.rds_app_cf_cert.arn
+  #   acm_certificate_arn      = aws_acm_certificate.health_chart_cf_cert.arn
   #   ssl_support_method       = "sni-only"
   #   minimum_protocol_version = "TLSv1.2_2021"
   # }
 
   viewer_certificate {
     # Use the validated certificate ARN to ensure the cert is issued before CloudFront uses it.
-    acm_certificate_arn      = aws_acm_certificate_validation.rds_app_cf_cert.certificate_arn
+    acm_certificate_arn      = aws_acm_certificate_validation.health_chart_cf_cert.certificate_arn
     ssl_support_method       = "sni-only"
     minimum_protocol_version = "TLSv1.2_2021"
   }

@@ -6,7 +6,7 @@
 terraform {
   backend "s3" {
     bucket       = "kirkdevsecops-terraform-state"
-    key          = "rds-app/dev/regions/tokyo/terraform.tfstate" # Update app, env and region before deploying: {app}/{env}/regions/{region}/terraform.tfstate
+    key          = "rds-app/dev/regions/tokyo/terraform.tfstate" # Retain for existing state; change only with an explicit backend migration.
     region       = "us-west-2"
     use_lockfile = true
     encrypt      = true # Always explicitly declare encryption, even if already applied on platform.

@@ -92,14 +92,14 @@ output "app_to_rds_connection_failure_alert_topic_arn" {
   value       = aws_sns_topic.app_to_rds_connection_failure_alert.arn
 }
 
-output "lab_mysql_auth_failure_alert_topic_arn" {
+output "health_chart_mysql_auth_failure_alert_topic_arn" {
   description = "SNS topic ARN for database authentication failure alerts."
-  value       = aws_sns_topic.lab_mysql_auth_failure_alert.arn
+  value       = aws_sns_topic.health_chart_mysql_auth_failure_alert.arn
 }
 
-output "rds_app_alb_server_error_alert_topic_arn" {
+output "health_chart_alb_server_error_alert_topic_arn" {
   description = "SNS topic ARN for ALB 5xx server error alerts."
-  value       = aws_sns_topic.rds_app_alb_server_error_alert.arn
+  value       = aws_sns_topic.health_chart_alb_server_error_alert.arn
 }
 
 # ----------------------------------------------------------------

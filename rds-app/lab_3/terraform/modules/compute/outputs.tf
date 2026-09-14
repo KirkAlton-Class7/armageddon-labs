@@ -6,9 +6,9 @@
 # OUTPUTS — TLS (ACM)
 # ----------------------------------------------------------------
 
-output "rds_app_cert_arn" {
+output "health_chart_cert_arn" {
   description = "ACM certificate ARN (ALB)."
-  value       = aws_acm_certificate.rds_app_cert.arn
+  value       = aws_acm_certificate.health_chart_cert.arn
 }
 
 # ----------------------------------------------------------------
@@ -17,19 +17,19 @@ output "rds_app_cert_arn" {
 
 output "alb_dns_name" {
   description = "ALB DNS name."
-  value       = aws_lb.rds_app_public_alb.dns_name
+  value       = aws_lb.health_chart_public_alb.dns_name
 }
 
 output "alb_zone_id" {
   description = "ALB hosted zone ID."
-  value       = aws_lb.rds_app_public_alb.zone_id
+  value       = aws_lb.health_chart_public_alb.zone_id
 }
 
 output "alb_listeners" {
   description = "ALB listener ports."
   value = {
-    http  = aws_lb_listener.rds_app_http_80.port
-    https = aws_lb_listener.rds_app_https_443.port
+    http  = aws_lb_listener.health_chart_http_80.port
+    https = aws_lb_listener.health_chart_https_443.port
   }
 }
 
@@ -37,90 +37,90 @@ output "alb_listeners" {
 # OUTPUTS — Target Group
 # ----------------------------------------------------------------
 
-output "rds_app_asg_tg_arn" {
+output "health_chart_asg_tg_arn" {
   description = "ASG target group ARN."
-  value       = aws_lb_target_group.rds_app_asg_tg.arn
+  value       = aws_lb_target_group.health_chart_asg_tg.arn
 }
 
-output "rds_app_asg_tg_arn_suffix" {
+output "health_chart_asg_tg_arn_suffix" {
   description = "Target group ARN suffix."
-  value       = aws_lb_target_group.rds_app_asg_tg.arn_suffix
+  value       = aws_lb_target_group.health_chart_asg_tg.arn_suffix
 }
 
-output "rds_app_asg_tg_name" {
+output "health_chart_asg_tg_name" {
   description = "Target group name."
-  value       = aws_lb_target_group.rds_app_asg_tg.name
+  value       = aws_lb_target_group.health_chart_asg_tg.name
 }
 
-output "rds_app_asg_tg_id" {
+output "health_chart_asg_tg_id" {
   description = "Target group ID."
-  value       = aws_lb_target_group.rds_app_asg_tg.id
+  value       = aws_lb_target_group.health_chart_asg_tg.id
 }
 
 # ----------------------------------------------------------------
 # OUTPUTS — ALB
 # ----------------------------------------------------------------
 
-output "rds_app_public_alb_arn" {
+output "health_chart_public_alb_arn" {
   description = "ALB ARN."
-  value       = aws_lb.rds_app_public_alb.arn
+  value       = aws_lb.health_chart_public_alb.arn
 }
 
-output "rds_app_public_alb_arn_suffix" {
+output "health_chart_public_alb_arn_suffix" {
   description = "ALB ARN suffix."
-  value       = aws_lb.rds_app_public_alb.arn_suffix
+  value       = aws_lb.health_chart_public_alb.arn_suffix
 }
 
-output "rds_app_public_alb_dns_name" {
+output "health_chart_public_alb_dns_name" {
   description = "ALB DNS name."
-  value       = aws_lb.rds_app_public_alb.dns_name
+  value       = aws_lb.health_chart_public_alb.dns_name
 }
 
-output "rds_app_public_alb_zone_id" {
+output "health_chart_public_alb_zone_id" {
   description = "ALB hosted zone ID."
-  value       = aws_lb.rds_app_public_alb.zone_id
+  value       = aws_lb.health_chart_public_alb.zone_id
 }
 
-output "rds_app_public_alb_id" {
+output "health_chart_public_alb_id" {
   description = "ALB ID."
-  value       = aws_lb.rds_app_public_alb.id
+  value       = aws_lb.health_chart_public_alb.id
 }
 
-output "rds_app_public_alb_name" {
+output "health_chart_public_alb_name" {
   description = "ALB name."
-  value       = aws_lb.rds_app_public_alb.name
+  value       = aws_lb.health_chart_public_alb.name
 }
 
 # ----------------------------------------------------------------
 # OUTPUTS — Auto Scaling Group
 # ----------------------------------------------------------------
 
-output "rds_app_asg_name" {
+output "health_chart_asg_name" {
   description = "ASG name."
-  value       = aws_autoscaling_group.rds_app_asg.name
+  value       = aws_autoscaling_group.health_chart_asg.name
 }
 
-output "rds_app_asg_arn" {
+output "health_chart_asg_arn" {
   description = "ASG ARN."
-  value       = aws_autoscaling_group.rds_app_asg.arn
+  value       = aws_autoscaling_group.health_chart_asg.arn
 }
 
-output "rds_app_asg_id" {
+output "health_chart_asg_id" {
   description = "ASG ID."
-  value       = aws_autoscaling_group.rds_app_asg.id
+  value       = aws_autoscaling_group.health_chart_asg.id
 }
 
-output "rds_app_asg_desired_capacity" {
+output "health_chart_asg_desired_capacity" {
   description = "ASG desired capacity."
-  value       = aws_autoscaling_group.rds_app_asg.desired_capacity
+  value       = aws_autoscaling_group.health_chart_asg.desired_capacity
 }
 
-output "rds_app_asg_min_size" {
+output "health_chart_asg_min_size" {
   description = "ASG minimum size."
-  value       = aws_autoscaling_group.rds_app_asg.min_size
+  value       = aws_autoscaling_group.health_chart_asg.min_size
 }
 
-output "rds_app_asg_max_size" {
+output "health_chart_asg_max_size" {
   description = "ASG maximum size."
-  value       = aws_autoscaling_group.rds_app_asg.max_size
+  value       = aws_autoscaling_group.health_chart_asg.max_size
 }

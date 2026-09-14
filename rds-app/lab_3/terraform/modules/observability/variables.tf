@@ -72,12 +72,12 @@ variable "alb_access_logs_prefix" {
 # OBSERVABILITY VARIABLES — CloudWatch Metric Inputs (ALB / Target Group)
 # -----------------------------------------------------------------------
 
-variable "rds_app_public_alb_arn_suffix" {
+variable "health_chart_public_alb_arn_suffix" {
   description = "ALB ARN suffix for CloudWatch metrics."
   type        = string
 }
 
-variable "rds_app_asg_tg_arn_suffix" {
+variable "health_chart_asg_tg_arn_suffix" {
   description = "Target group ARN suffix for CloudWatch metrics."
   type        = string
 }
@@ -123,8 +123,8 @@ variable "db_identifier" {
 # OBSERVABILITY VARIABLES — Compute Monitoring Inputs
 # ----------------------------------------------------------------
 
-variable "rds_app_asg_name" {
-  description = "Name of the RDS app Auto Scaling Group."
+variable "health_chart_asg_name" {
+  description = "Name of the Health Chart Auto Scaling Group."
   type        = string
 }
 
@@ -132,21 +132,21 @@ variable "rds_app_asg_name" {
 # OBSERVABILITY VARIABLES — WAF Monitoring Inputs
 # ----------------------------------------------------------------
 
-variable "rds_app_waf_name" {
-  description = "Name of the RDS app WAF web ACL."
+variable "health_chart_waf_name" {
+  description = "Name of the Health Chart WAF web ACL."
   type        = string
   default     = null
 }
 
-variable "rds_app_waf_arn" {
-  description = "ARN of the RDS app WAF web ACL."
+variable "health_chart_waf_arn" {
+  description = "ARN of the Health Chart WAF web ACL."
   type        = string
 }
 
 variable "app" {
   type        = string
   description = "Application name used for unique resource name prefixes."
-  default     = "rds-app-obs"
+  default     = "health-chart-obs"
 }
 
 variable "env" {

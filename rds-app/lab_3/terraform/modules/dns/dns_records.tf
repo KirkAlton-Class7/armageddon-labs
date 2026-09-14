@@ -3,7 +3,7 @@
 # # ----------------------------------------------------------------
 
 # # Apex Domain → CloudFront Distribution
-# resource "aws_route53_record" "rds_app_apex_to_cloudfront" {
+# resource "aws_route53_record" "health_chart_apex_to_cloudfront" {
 #   provider = aws.regional
 
 #   zone_id = local.route53_zone_id
@@ -18,7 +18,7 @@
 # }
 
 # # Application Subdomain → CloudFront Distribution
-# resource "aws_route53_record" "rds_app_subdomain_to_cloudfront" {
+# resource "aws_route53_record" "health_chart_subdomain_to_cloudfront" {
 #   provider = aws.regional
 
 #   zone_id = local.route53_zone_id
@@ -36,7 +36,7 @@
 # DNS — CloudFront Origin Record (ALB Backend)
 # ----------------------------------------------------------------
 
-resource "aws_route53_record" "rds_app_origin_to_alb" {
+resource "aws_route53_record" "health_chart_origin_to_alb" {
   count    = var.is_dns_writer ? 1 : 0
   provider = aws.regional
 
@@ -45,8 +45,8 @@ resource "aws_route53_record" "rds_app_origin_to_alb" {
   type    = "A"
 
   alias {
-    name                   = var.rds_app_public_alb_dns_name
-    zone_id                = var.rds_app_public_alb_zone_id
+    name                   = var.health_chart_public_alb_dns_name
+    zone_id                = var.health_chart_public_alb_zone_id
     evaluate_target_health = false
   }
 }

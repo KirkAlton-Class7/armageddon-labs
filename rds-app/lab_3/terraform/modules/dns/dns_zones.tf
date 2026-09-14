@@ -12,7 +12,7 @@ resource "aws_route53_zone" "terraform_managed_zone" {
 }
 
 # Existing Hosted Zone Lookup
-data "aws_route53_zone" "rds_app_zone" {
+data "aws_route53_zone" "health_chart_zone" {
   provider = aws.regional
 
   count = var.manage_route53_in_terraform ? 0 : 1

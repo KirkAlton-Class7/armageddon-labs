@@ -25,7 +25,7 @@ locals {
   # OBSERVABILITY — Conditional WAF Dashboard Widget (CloudFront)
   # ----------------------------------------------------------------
 
-  waf_widget = var.rds_app_waf_name != null ? [
+  waf_widget = var.health_chart_waf_name != null ? [
     {
       type   = "metric"
       x      = 0
@@ -40,7 +40,7 @@ locals {
           [
             "AWS/WAFV2",
             "BlockedRequests",
-            "WebACL", var.rds_app_waf_name,
+            "WebACL", var.health_chart_waf_name,
             "Region", "Global",
             "Rule", "ALL"
           ]
@@ -64,7 +64,7 @@ locals {
   # This widget is only rendered when a WAF Web ACL name is provided.
   # CloudWatch dashboards require valid string metric dimensions, and
   # do not accept null or empty values. When WAF is disabled in the
-  # regional stack, var.rds_app_waf_name will be null, so the widget
+  # regional stack, var.health_chart_waf_name will be null, so the widget
   # must be omitted entirely to avoid dashboard validation errors.
   #
   # Pattern:
@@ -72,7 +72,7 @@ locals {
   #   If WAF absent  → return empty list
   # ----------------------------------------------------------------
 
-  # waf_widget = var.rds_app_waf_name != null ? [
+  # waf_widget = var.health_chart_waf_name != null ? [
   #   {
   #     type   = "metric"
   #     x      = 0
@@ -87,7 +87,7 @@ locals {
   #         [
   #           "AWS/WAFV2",
   #           "BlockedRequests",
-  #           "WebACL", var.rds_app_waf_name,
+  #           "WebACL", var.health_chart_waf_name,
   #           "Region", "Global",
   #           "Rule", "ALL"
   #         ]

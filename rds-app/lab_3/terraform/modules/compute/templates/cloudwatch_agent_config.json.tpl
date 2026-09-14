@@ -60,7 +60,7 @@
           },
           {
             "file_path": "/opt/aws/amazon-cloudwatch-agent/logs/amazon-cloudwatch-agent.log",
-            "log_group_name": "/aws/ec2/cloudwatch-agent/rds-app-${name_suffix}",
+            "log_group_name": "/aws/ec2/cloudwatch-agent/health-chart-${name_suffix}",
             "log_stream_name": "{instance_id}-agent",
             "timezone": "UTC"
           }
