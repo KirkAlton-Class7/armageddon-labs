@@ -1,19 +1,20 @@
 "use strict";
 
-const noteField = document.querySelector("#note");
-const noteCount = document.querySelector("#note-count");
-
-if (noteField && noteCount) {
-  const updateCount = () => {
-    noteCount.textContent = `${noteField.value.length.toLocaleString("en-US")} / 4,000`;
+document.querySelectorAll("textarea[data-note-counter]").forEach((field) => {
+  const counter = document.getElementById(field.dataset.noteCounter);
+  if (!counter) return;
+  const update = () => {
+    counter.textContent = `${field.value.length.toLocaleString("en-US")} / 4,000`;
   };
-  noteField.addEventListener("input", updateCount);
-  updateCount();
-  document.querySelectorAll('a[href="#new-note"]').forEach((link) => {
-    link.addEventListener("click", () => {
-      const authorField = document.querySelector("#author");
-      const target = authorField && !authorField.value ? authorField : noteField;
-      target.focus({ preventScroll: true });
-    });
+  field.addEventListener("input", update);
+  update();
+});
+
+document.querySelectorAll('a[href="#new-note"]').forEach((link) => {
+  link.addEventListener("click", () => {
+    const author = document.querySelector("#author");
+    const note = document.querySelector("#note");
+    const target = author && !author.value ? author : note;
+    if (target) target.focus({ preventScroll: true });
   });
-}
+});

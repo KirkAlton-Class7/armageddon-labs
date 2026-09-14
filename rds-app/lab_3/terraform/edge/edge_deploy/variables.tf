@@ -15,7 +15,7 @@ variable "region" {
 variable "app" {
   description = "Application name."
   type        = string
-  default     = "health-chart-edge"
+  default     = "health-chart"
 }
 
 variable "env" {

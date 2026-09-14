@@ -1,0 +1,34 @@
+{% if selected_patient and not legacy %}
+{% set patient_values = form_values if form_kind == 'patient' else {} %}
+<section class="patient-controls" aria-label="Patient demographics and history">
+  <details class="workflow-disclosure" id="patient-editor" {% if error and form_kind == 'patient' %}open{% endif %}>
+    <summary><span><svg aria-hidden="true" class="icon"><use href="#icon-user"/></svg>Patient demographics</span><span class="summary-action">Review or edit</span></summary>
+    <div class="disclosure-body">
+      <div class="workflow-heading"><div><p class="eyebrow">PATIENT RECORD · VERSION {{ selected_patient.version }}</p><h2>Edit demographic details</h2></div><span class="workflow-tag">Synthetic patient</span></div>
+      <p class="workflow-intro">Changes update this patient’s chart details. Previously signed notes keep the patient details recorded when they were signed.</p>
+      <form action="/patients/{{ selected_patient.id }}/edit" method="post" class="note-form workflow-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="patient_id" value="{{ selected_patient.id }}">
+        <input type="hidden" name="version" value="{{ patient_values.get('version', selected_patient.version) }}">
+        <div class="form-grid three-columns">
+          <div><label for="patient-name">Patient name</label><input id="patient-name" type="text" name="name" maxlength="120" value="{{ patient_values.get('name', selected_patient.name) }}" required></div>
+          <div><label for="patient-mrn">Medical record number</label><input id="patient-mrn" type="text" name="mrn" maxlength="40" value="{{ patient_values.get('mrn', selected_patient.mrn) }}" required></div>
+          <div><label for="patient-dob">Date of birth</label><input id="patient-dob" type="date" name="date_of_birth" min="1900-01-01" max="{{ today }}" value="{{ patient_values.get('date_of_birth', selected_patient.date_of_birth) }}" required></div>
+        </div>
+        <div class="form-grid">
+          <div><label for="patient-changed-by">Changed by</label><input id="patient-changed-by" type="text" name="changed_by" maxlength="80" value="{{ patient_values.get('changed_by', '') }}" placeholder="Your demo clinician name" aria-describedby="patient-attribution" required><p id="patient-attribution" class="field-guidance">Manually entered attribution. Identity is not verified.</p></div>
+          <div><label for="patient-change-reason">Reason for the change</label><input id="patient-change-reason" type="text" name="change_reason" maxlength="500" value="{{ patient_values.get('change_reason', '') }}" placeholder="Explain the demographic correction" required></div>
+        </div>
+        <div class="workflow-actions"><button class="save-button" type="submit">Save demographic changes<svg aria-hidden="true" class="icon"><use href="#icon-arrow"/></svg></button><a class="text-link" href="/?patient_id={{ selected_patient.id }}#patient-editor">Reload current demographics</a></div>
+      </form>
+    </div>
+  </details>
+  <details class="workflow-disclosure">
+    <summary><span><svg aria-hidden="true" class="icon"><use href="#icon-lines"/></svg>Demographic history</span><span class="summary-action">{{ patient_history|length }} {{ 'entry' if patient_history|length == 1 else 'entries' }}</span></summary>
+    <div class="disclosure-body">
+      <p class="workflow-intro">Recorded demographic versions and their changes. All timestamps are shown in UTC; attribution is entered manually.</p>
+      {% if patient_history %}<ol class="history-list">{% for entry in patient_history %}<li><div class="history-header"><strong>Version {{ entry.version }} · {{ entry.action|replace('_', ' ')|capitalize }}</strong><span>{{ entry.changed_at }}</span></div><p class="history-attribution">{{ entry.changed_by or 'Attribution unavailable' }}</p><dl class="snapshot-grid"><div><dt>Name</dt><dd>{{ entry.snapshot.name }}</dd></div><div><dt>MRN</dt><dd>{{ entry.snapshot.mrn }}</dd></div><div><dt>Date of birth</dt><dd>{{ entry.snapshot.date_of_birth }}</dd></div></dl>{% if entry.reason %}<p class="history-reason"><strong>Reason:</strong> {{ entry.reason }}</p>{% endif %}</li>{% endfor %}</ol>{% else %}<p class="workflow-empty">No demographic history is available.</p>{% endif %}
+    </div>
+  </details>
+</section>
+{% endif %}

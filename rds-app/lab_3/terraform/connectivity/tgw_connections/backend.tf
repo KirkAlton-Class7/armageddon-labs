@@ -5,8 +5,8 @@
 
 terraform {
   backend "s3" {
-    bucket       = "kirkdevsecops-terraform-state"
-    key          = "rds-app/dev/tgw-connections/terraform.tfstate" # Retain for existing state; change only with an explicit backend migration.
+    bucket       = "theowaf-class7-kirk"
+    key          = "armageddon/lab-3/dev/tgw-connections/terraform.tfstate"
     region       = "us-west-2"
     use_lockfile = true
     encrypt      = true # Always explicitly declare encryption, even if already applied on platform.

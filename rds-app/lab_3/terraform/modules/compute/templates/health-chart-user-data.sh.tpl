@@ -1,17 +1,13 @@
 #!/bin/bash
 set -euo pipefail
 
-install -d /opt/aws/amazon-cloudwatch-agent/logs /opt/health-chart/templates /opt/health-chart/static
-
-%{ for filename, content in app_assets ~}
-cat >'/opt/health-chart/${filename}' <<'HEALTH_CHART_ASSET'
-${content}
-HEALTH_CHART_ASSET
-%{ endfor ~}
-
+# Verify the selected AMI release before changing configuration or schema.
+if [[ ! -r /opt/health-chart/.source-sha256 ]] || [[ "$(cat /opt/health-chart/.source-sha256)" != '${source_sha256}' ]]; then
+  echo "Health Chart AMI/source mismatch. Bake this checkout's app/, update the regional AMI ID, and refresh the instances." >&2
+  exit 1
+fi
 test -x /opt/health-chart/venv/bin/gunicorn
 id health-chart >/dev/null 2>&1 || useradd --system --home-dir /opt/health-chart --shell /sbin/nologin health-chart
-chmod -R a+rX /opt/health-chart
 
 cat >/etc/sysconfig/health-chart <<EOF
 AWS_REGION=${region}

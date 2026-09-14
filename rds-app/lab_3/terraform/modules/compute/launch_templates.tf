@@ -19,7 +19,7 @@ resource "aws_launch_template" "health_chart_asg" {
   lifecycle {
     precondition {
       condition     = length(base64gzip(local.health_chart_user_data)) <= 21844
-      error_message = "Compressed application user data must fit within EC2's 16 KiB decoded limit. Reduce embedded assets before deployment."
+      error_message = "Compressed bootstrap user data must fit within EC2's 16 KiB decoded limit. Keep application files in the Golden AMI."
     }
   }
 

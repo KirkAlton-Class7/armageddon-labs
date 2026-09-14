@@ -12,7 +12,7 @@ Updated September 13, 2026. This roadmap distinguishes missing implementation fr
 
 ## Current application work
 
-The application upgrade adds a clinician-facing UI for selecting synthetic patients and posting, listing, and searching their clinical notes. Notes include a clinician name, note type, timestamp, and up to 4,000 characters. The application uses escaped output, body-based writes, input validation, and a local SQLite development option. MySQL remains the cloud data store; existing notes are preserved as unassigned legacy entries during schema initialization. The upgrade does not claim that the broader cloud deployment is corrected or live.
+The application upgrade adds a clinician-facing UI for selecting synthetic patients and posting, listing, and searching their clinical notes. Notes include a clinician name, note type, timestamp, and up to 4,000 characters. The application uses escaped output, body-based writes, input validation, and a local SQLite development option. MySQL remains the cloud data store; existing notes are preserved as unassigned legacy entries during schema initialization. Draft editing, simulated signing, linked amendments, and patient demographic editing now include transactional revision history and stale-version rejection. Signed notes retain the patient demographics recorded at signing. Source/assets are baked into the existing Golden AMI workflow with a source-digest check at startup to avoid the EC2 user-data size ceiling. The upgrade does not claim that the broader cloud deployment is corrected or live.
 
 ## Primary corrections — required for the intended deployment to work
 
@@ -50,7 +50,7 @@ These are real defects or missing procedures, but are separate from the primary 
 | Submission-only spoke permissions | Record the requirement before enforcing it. The current application and shared database credential also allow reads. |
 | Database Multi-AZ and broader resilience | Future architecture work, separate from the existence of a regional application spoke. |
 | More WAF log destinations or a custom transformation Lambda | Add only for a concrete need after one working log path exists. |
-| Health Chart naming migration | Application/code naming is included in the upgrade. Terraform moved blocks preserve address ownership; review physical replacements before applying. Backend keys are retained. |
+| Health Chart naming migration | Application/code naming is included in the upgrade. Terraform moved blocks preserve address ownership; review physical replacements before applying. Backend destinations now use the user-selected bucket and keys in the Lab 3 overview; state migration has not been performed. |
 | Lab 12d connection | Await separate user instructions after Lab 3 corrections. |
 
 ## Acceptance for the primary correction phase

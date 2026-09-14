@@ -1,0 +1,69 @@
+{% if active_note and selected_patient and not legacy %}
+<section class="note-detail" id="note-editor" aria-labelledby="note-detail-title">
+  <div class="workflow-heading"><div><p class="eyebrow">NOTE {{ '%03d'|format(active_note.id) }} · VERSION {{ active_note.version }}</p><h2 id="note-detail-title">{{ 'Signed note' if active_note.status == 'signed' else 'Review draft' }}</h2></div><span class="note-status {{ 'signed' if active_note.status == 'signed' else 'draft' }}">{{ 'Signed · Demo' if active_note.status == 'signed' else 'Draft' }}</span></div>
+  {% if active_note.amends_note_id %}<p class="linked-record">Amendment to <a href="/?patient_id={{ patient_id }}&amp;note_id={{ active_note.amends_note_id }}#note-editor">note {{ '%03d'|format(active_note.amends_note_id) }}</a>. The original signed record is preserved.</p>{% endif %}
+  <div class="detail-grid">
+    <article class="saved-record">
+      <p class="eyebrow">{{ 'LOCKED SIGNED RECORD' if active_note.status == 'signed' else 'CURRENT SAVED DRAFT' }}</p><h3>{{ active_note.note_type }}</h3><p class="note-body">{{ active_note.note }}</p>
+      <dl class="record-metadata"><div><dt>Author</dt><dd>{{ active_note.author or 'Attribution unavailable' }}</dd></div><div><dt>Created</dt><dd>{{ active_note.created_at or 'Date unavailable' }}</dd></div>{% if active_note.amendment_reason %}<div class="full-width"><dt>Amendment reason</dt><dd>{{ active_note.amendment_reason }}</dd></div>{% endif %}</dl>
+      {% if active_note.status == 'signed' %}
+      <div class="signed-attestation"><svg aria-hidden="true" class="icon"><use href="#icon-check"/></svg><div><strong>Demo attestation by {{ active_note.signed_by }}</strong><p>{{ active_note.signed_at }}</p><p>Manually entered identity. No authentication or cryptographic signature.</p></div></div>
+      {% if active_note.signed_patient %}<div class="signed-patient"><h4>Patient details at signing</h4><dl class="snapshot-grid"><div><dt>Name</dt><dd>{{ active_note.signed_patient.name }}</dd></div><div><dt>MRN</dt><dd>{{ active_note.signed_patient.mrn }}</dd></div><div><dt>Date of birth</dt><dd>{{ active_note.signed_patient.date_of_birth }}</dd></div></dl></div>{% else %}<p class="workflow-empty">Patient details at signing are unavailable.</p>{% endif %}
+      {% else %}<p class="field-guidance">This draft remains editable. Signing locks the saved version and records the patient details at that time.</p>{% endif %}
+    </article>
+
+    <div class="detail-controls">
+      {% if active_note.status == 'draft' %}
+      {% set edit_values = form_values if form_kind == 'edit' else {} %}
+      <details class="workflow-disclosure" {% if form_kind != 'sign' %}open{% endif %}>
+        <summary><span>Edit draft</span><span class="summary-action">Version {{ active_note.version }}</span></summary>
+        <div class="disclosure-body"><form action="/notes/{{ active_note.id }}/edit" method="post" class="note-form workflow-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="patient_id" value="{{ patient_id }}"><input type="hidden" name="version" value="{{ edit_values.get('version', active_note.version) }}">
+          <label for="edit-author">Clinician author</label><input id="edit-author" name="author" type="text" maxlength="80" value="{{ edit_values.get('author', active_note.author) }}" required>
+          <label for="edit-type">Note type</label><select id="edit-type" name="note_type" required>{% for kind in ['Progress note', 'Consultation', 'Follow-up'] %}<option value="{{ kind }}" {% if edit_values.get('note_type', active_note.note_type) == kind %}selected{% endif %}>{{ kind }}</option>{% endfor %}</select>
+          <label for="edit-note">Draft text</label><textarea id="edit-note" name="note" maxlength="4000" rows="9" data-note-counter="edit-note-count" aria-describedby="edit-note-count" required>{{ edit_values.get('note', active_note.note) }}</textarea><div class="field-meta"><span>Synthetic information only.</span><span id="edit-note-count">{{ edit_values.get('note', active_note.note)|length }} / 4,000</span></div>
+          {% if active_note.amends_note_id %}<label for="edit-amendment-reason">Amendment reason</label><textarea id="edit-amendment-reason" name="amendment_reason" maxlength="500" rows="3" required>{{ edit_values.get('amendment_reason', active_note.amendment_reason or '') }}</textarea>{% endif %}
+          <label for="edit-changed-by">Changed by</label><input id="edit-changed-by" name="changed_by" type="text" maxlength="80" value="{{ edit_values.get('changed_by', '') }}" placeholder="Your demo clinician name" required><p class="field-guidance">Manually entered attribution. Identity is not verified.</p>
+          <div class="workflow-actions"><button class="save-button" type="submit">Save draft changes<svg aria-hidden="true" class="icon"><use href="#icon-arrow"/></svg></button><a class="text-link" href="/?patient_id={{ patient_id }}&amp;note_id={{ active_note.id }}#note-editor">Open latest saved version</a></div>
+        </form></div>
+      </details>
+      {% set sign_values = form_values if form_kind == 'sign' else {} %}
+      <details class="workflow-disclosure sign-disclosure" {% if form_kind == 'sign' %}open{% endif %}>
+        <summary><span><svg aria-hidden="true" class="icon"><use href="#icon-check"/></svg>Sign saved draft</span><span class="summary-action">Demo attestation</span></summary>
+        <div class="disclosure-body"><p class="workflow-intro">Review the saved draft and current patient details before signing. Save any draft edits first. Signing locks the saved note; later corrections are separate amendments.</p>
+          <dl class="snapshot-grid sign-patient-context"><div><dt>Patient</dt><dd>{{ selected_patient.name }}</dd></div><div><dt>MRN</dt><dd>{{ selected_patient.mrn }}</dd></div><div><dt>Date of birth</dt><dd>{{ selected_patient.date_of_birth }}</dd></div></dl>
+          <form action="/notes/{{ active_note.id }}/sign" method="post" class="note-form workflow-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="patient_id" value="{{ patient_id }}"><input type="hidden" name="version" value="{{ sign_values.get('version', active_note.version) }}"><input type="hidden" name="patient_version" value="{{ sign_values.get('patient_version', selected_patient.version) }}">
+            <label for="signer-name">Signing clinician name</label><input id="signer-name" name="signer_name" type="text" maxlength="80" value="{{ sign_values.get('signer_name', '') }}" placeholder="Your demo clinician name" required>
+            <label class="attestation-checkbox" for="sign-attest"><input id="sign-attest" name="attest" type="checkbox" value="yes" {% if sign_values.get('attest') == 'yes' %}checked{% endif %} required><span>I have reviewed this saved note and its patient details. I am applying a simulated demo attestation, not an authenticated or legal signature.</span></label>
+            <button class="save-button" type="submit">Sign and lock saved draft<svg aria-hidden="true" class="icon"><use href="#icon-check"/></svg></button>
+          </form>
+        </div>
+      </details>
+      {% else %}
+      {% set amend_values = form_values if form_kind == 'amend' else {} %}
+      <details class="workflow-disclosure" {% if form_kind == 'amend' %}open{% endif %}>
+        <summary><span>Create an amendment</span><span class="summary-action">New linked draft</span></summary>
+        <div class="disclosure-body"><p class="workflow-intro">This signed note cannot be edited. Record a correction or additional information in a separate amendment draft, then review and sign it.</p>
+          <form action="/notes/{{ active_note.id }}/amend" method="post" class="note-form workflow-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="patient_id" value="{{ patient_id }}"><input type="hidden" name="version" value="{{ amend_values.get('version', active_note.version) }}">
+            <label for="amend-author">Clinician author</label><input id="amend-author" name="author" type="text" maxlength="80" value="{{ amend_values.get('author', '') }}" placeholder="Your demo clinician name" required>
+            <label for="amend-type">Note type</label><select id="amend-type" name="note_type" required>{% for kind in ['Progress note', 'Consultation', 'Follow-up'] %}<option value="{{ kind }}" {% if amend_values.get('note_type', active_note.note_type) == kind %}selected{% endif %}>{{ kind }}</option>{% endfor %}</select>
+            <label for="amend-reason">Reason for the amendment</label><textarea id="amend-reason" name="amendment_reason" maxlength="500" rows="3" placeholder="Explain why this signed record needs an amendment" required>{{ amend_values.get('amendment_reason', '') }}</textarea>
+            <label for="amend-note">Amendment text</label><textarea id="amend-note" name="note" maxlength="4000" rows="8" data-note-counter="amend-note-count" aria-describedby="amend-note-count" placeholder="Document the correction or additional information…" required>{{ amend_values.get('note', '') }}</textarea><div class="field-meta"><span>The original note is preserved.</span><span id="amend-note-count">{{ amend_values.get('note', '')|length }} / 4,000</span></div>
+            <button class="save-button" type="submit">Save amendment draft<svg aria-hidden="true" class="icon"><use href="#icon-arrow"/></svg></button><p class="field-guidance">Author names and attestations are entered manually in this unauthenticated demo.</p>
+          </form>
+        </div>
+      </details>
+      {% endif %}
+      {% if amendments %}<div class="amendment-list"><h3>Linked amendments</h3>{% for amendment in amendments %}<a href="/?patient_id={{ patient_id }}&amp;note_id={{ amendment.id }}#note-editor"><span>Note {{ '%03d'|format(amendment.id) }} · {{ amendment.note_type }}</span><span class="note-status {{ 'signed' if amendment.status == 'signed' else 'draft' }}">{{ 'Signed · Demo' if amendment.status == 'signed' else 'Draft' }}</span><svg aria-hidden="true" class="icon"><use href="#icon-arrow"/></svg></a>{% endfor %}</div>{% endif %}
+    </div>
+  </div>
+  <details class="workflow-disclosure note-history">
+    <summary><span><svg aria-hidden="true" class="icon"><use href="#icon-lines"/></svg>Note version history</span><span class="summary-action">{{ note_history|length }} {{ 'entry' if note_history|length == 1 else 'entries' }}</span></summary>
+    <div class="disclosure-body"><p class="workflow-intro">Recorded versions of this note. Amendments have their own version history. All timestamps are shown in UTC.</p>
+      {% if note_history %}<ol class="history-list">{% for entry in note_history %}<li><div class="history-header"><strong>Version {{ entry.version }} · {{ entry.action|replace('_', ' ')|capitalize }}</strong><span>{{ entry.changed_at }}</span></div><p class="history-attribution">{{ entry.changed_by or 'Attribution unavailable' }} · {{ entry.snapshot.status|default('Status unavailable') }}</p><dl class="snapshot-grid"><div><dt>Author</dt><dd>{{ entry.snapshot.author or 'Attribution unavailable' }}</dd></div><div><dt>Note type</dt><dd>{{ entry.snapshot.note_type }}</dd></div></dl><p class="note-body history-note">{{ entry.snapshot.note }}</p>{% if entry.snapshot.amendment_reason %}<p class="history-reason"><strong>Amendment reason:</strong> {{ entry.snapshot.amendment_reason }}</p>{% endif %}{% if entry.snapshot.signed_by %}<p class="history-reason"><strong>Demo attestation:</strong> {{ entry.snapshot.signed_by }} · {{ entry.snapshot.signed_at }}</p>{% endif %}</li>{% endfor %}</ol>{% else %}<p class="workflow-empty">No note history is available.</p>{% endif %}
+    </div>
+  </details>
+</section>
+{% endif %}

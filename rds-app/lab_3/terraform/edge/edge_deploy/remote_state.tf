@@ -8,8 +8,8 @@ data "terraform_remote_state" "tokyo" {
   backend = "s3"
 
   config = {
-    bucket = "kirkdevsecops-terraform-state"
-    key    = "rds-app/dev/regions/tokyo/terraform.tfstate"
+    bucket = "theowaf-class7-kirk"
+    key    = "armageddon/lab-3/dev/tokyo/terraform.tfstate"
     region = "us-west-2"
   }
 }
@@ -23,8 +23,8 @@ data "terraform_remote_state" "saopaulo" {
   backend = "s3"
 
   config = {
-    bucket = "kirkdevsecops-terraform-state"
-    key    = "rds-app/dev/regions/sao_paulo/terraform.tfstate"
+    bucket = "theowaf-class7-kirk"
+    key    = "armageddon/lab-3/dev/sao-paulo/terraform.tfstate"
     region = "us-west-2"
   }
 }

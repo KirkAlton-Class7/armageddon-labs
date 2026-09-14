@@ -10,20 +10,36 @@ locals {
   # TEMPLATES — User Data & Agent Config
   # ----------------------------------------------------------------
 
-  # Clinician application source is stored independently of infrastructure templates.
-  app_assets = {
-    for filename in ["app.py", "templates/index.html", "static/style.css", "static/app.js"] :
-    filename => file("${path.module}/../../../app/${filename}")
-  }
+  # Must match the Golden AMI builder's explicit runtime-file allowlist.
+  app_source_dir = "${path.module}/../../../app"
+  app_source_candidates = setunion(
+    fileset(local.app_source_dir, "*.py"),
+    fileset(local.app_source_dir, "templates/**"),
+    fileset(local.app_source_dir, "static/**"),
+    toset(["requirements.txt"]),
+  )
+  app_source_files = sort([
+    for filename in local.app_source_candidates : filename
+    if !anytrue([for part in split("/", filename) : startswith(part, ".") || part == "__pycache__"]) && (
+      filename == "requirements.txt" ||
+      (!strcontains(filename, "/") && endswith(filename, ".py")) ||
+      (startswith(filename, "templates/") && contains(["html", "jinja", "jinja2"], lower(element(reverse(split(".", filename)), 0)))) ||
+      (startswith(filename, "static/") && contains(["css", "js", "mjs", "svg", "ico", "png", "jpg", "jpeg", "webp", "avif", "gif", "woff", "woff2", "ttf"], lower(element(reverse(split(".", filename)), 0))))
+    )
+  ])
+  # No trailing newline: the AMI builder uses the same sorted path:hash lines.
+  app_source_sha256 = sha256(join("\n", [
+    for filename in local.app_source_files : "${filename}:${filesha256("${local.app_source_dir}/${filename}")}"
+  ]))
 
   # EC2 user data for app instances
   health_chart_user_data = templatefile(
     "${path.module}/templates/health-chart-user-data.sh.tpl",
     {
-      region      = var.context.region,
-      secret_id   = var.db_secret_arn,
-      name_suffix = var.name_suffix
-      app_assets  = local.app_assets
+      region        = var.context.region,
+      secret_id     = var.db_secret_arn,
+      name_suffix   = var.name_suffix
+      source_sha256 = local.app_source_sha256
     }
   )
 
