@@ -1,0 +1,79 @@
+---
+components:
+  - id: COMP-001
+    type: documentation
+    name: Project README
+    repo_relative_path: README.md
+    evidence:
+      - EVID-002
+    file_id: FILE-001
+  - id: COMP-002
+    type: infrastructure
+    name: Terraform output declarations
+    repo_relative_path: rds-app/lab_1a/terraform/outputs.tf
+    evidence:
+      - EVID-003
+    file_id: FILE-002
+  - id: COMP-003
+    type: infrastructure
+    name: Terraform input declarations
+    repo_relative_path: rds-app/lab_1a/terraform/variables.tf
+    evidence:
+      - EVID-004
+    file_id: FILE-003
+  - id: COMP-004
+    type: infrastructure
+    name: Terraform configuration
+    repo_relative_path: rds-app/lab_3/terraform/edge/edge_deploy/main.tf
+    evidence:
+      - EVID-005
+    file_id: FILE-004
+  - id: COMP-005
+    type: infrastructure
+    name: Terraform provider configuration
+    repo_relative_path: rds-app/lab_3/terraform/edge/edge_deploy/providers.tf
+    evidence:
+      - EVID-006
+    file_id: FILE-005
+  - id: COMP-006
+    type: manifest
+    name: Python requirements
+    repo_relative_path: rds-app/lab_3/app/requirements.txt
+    evidence:
+      - EVID-007
+    file_id: FILE-006
+  - id: COMP-007
+    type: source
+    name: Python application module
+    repo_relative_path: rds-app/lab_3/app/app.py
+    evidence:
+      - EVID-008
+    file_id: FILE-007
+  - id: COMP-008
+    type: test
+    name: Test source file
+    repo_relative_path: rds-app/lab_3/tests/test_app.py
+    evidence:
+      - EVID-009
+    file_id: FILE-008
+  - id: COMP-009
+    type: test
+    name: Test source file
+    repo_relative_path: rds-app/lab_3/terraform/modules/compute/tests/test_application_packaging.py
+    evidence:
+      - EVID-010
+    file_id: FILE-009
+  - id: COMP-010
+    type: subproject_docs
+    name: Subproject README
+    repo_relative_path: rds-app/lab_3/README.md
+    evidence:
+      - EVID-011
+    file_id: FILE-010
+  - id: COMP-011
+    type: subproject_docs
+    name: Subproject README
+    repo_relative_path: rds-app/lab_3/app/README.md
+    evidence:
+      - EVID-012
+    file_id: FILE-011

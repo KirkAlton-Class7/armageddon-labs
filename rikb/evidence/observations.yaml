@@ -1,0 +1,74 @@
+---
+observations:
+  - id: EVID-001
+    type: git_metadata
+    source_id: SRC-001
+    quote_or_summary: The source revision contains 734 regular tracked files.
+    observed_at: '2026-12-13T18:49:37Z'
+    confidence: High
+  - id: EVID-002
+    type: documentation
+    source_id: SRC-002
+    quote_or_summary: Project README is present at the cited revision.
+    observed_at: '2026-12-13T18:49:37Z'
+    confidence: High
+  - id: EVID-003
+    type: infrastructure
+    source_id: SRC-003
+    quote_or_summary: Terraform output declarations is present at the cited revision.
+    observed_at: '2026-12-13T18:49:37Z'
+    confidence: High
+  - id: EVID-004
+    type: infrastructure
+    source_id: SRC-004
+    quote_or_summary: Terraform input declarations is present at the cited revision.
+    observed_at: '2026-12-13T18:49:37Z'
+    confidence: High
+  - id: EVID-005
+    type: infrastructure
+    source_id: SRC-005
+    quote_or_summary: Terraform configuration is present at the cited revision.
+    observed_at: '2026-12-13T18:49:37Z'
+    confidence: High
+  - id: EVID-006
+    type: infrastructure
+    source_id: SRC-006
+    quote_or_summary: Terraform provider configuration is present at the cited revision.
+    observed_at: '2026-12-13T18:49:37Z'
+    confidence: High
+  - id: EVID-007
+    type: manifest
+    source_id: SRC-007
+    quote_or_summary: Python requirements is present at the cited revision.
+    observed_at: '2026-12-13T18:49:37Z'
+    confidence: High
+  - id: EVID-008
+    type: source
+    source_id: SRC-008
+    quote_or_summary: Python application module is present at the cited revision.
+    observed_at: '2026-12-13T18:49:37Z'
+    confidence: High
+  - id: EVID-009
+    type: test
+    source_id: SRC-009
+    quote_or_summary: Test source file is present at the cited revision.
+    observed_at: '2026-12-13T18:49:37Z'
+    confidence: High
+  - id: EVID-010
+    type: test
+    source_id: SRC-010
+    quote_or_summary: Test source file is present at the cited revision.
+    observed_at: '2026-12-13T18:49:37Z'
+    confidence: High
+  - id: EVID-011
+    type: subproject_docs
+    source_id: SRC-011
+    quote_or_summary: Subproject README is present at the cited revision.
+    observed_at: '2026-12-13T18:49:37Z'
+    confidence: High
+  - id: EVID-012
+    type: subproject_docs
+    source_id: SRC-012
+    quote_or_summary: Subproject README is present at the cited revision.
+    observed_at: '2026-12-13T18:49:37Z'
+    confidence: High

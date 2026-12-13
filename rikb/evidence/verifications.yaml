@@ -1,0 +1,119 @@
+---
+verifications:
+  - id: VERIF-001
+    claim_id: CLAIM-001
+    strategy: structural
+    method: Inspect committed tree and selected blob identity.
+    inputs:
+      - EVID-002
+    result: passed
+    verified_at: '2026-12-13T18:49:37Z'
+    limitations: Describes the source revision only.
+  - id: VERIF-002
+    claim_id: CLAIM-002
+    strategy: structural
+    method: Inspect committed tree and selected blob identity.
+    inputs:
+      - EVID-003
+    result: passed
+    verified_at: '2026-12-13T18:49:37Z'
+    limitations: Describes the source revision only.
+  - id: VERIF-003
+    claim_id: CLAIM-003
+    strategy: structural
+    method: Inspect committed tree and selected blob identity.
+    inputs:
+      - EVID-004
+    result: passed
+    verified_at: '2026-12-13T18:49:37Z'
+    limitations: Describes the source revision only.
+  - id: VERIF-004
+    claim_id: CLAIM-004
+    strategy: structural
+    method: Inspect committed tree and selected blob identity.
+    inputs:
+      - EVID-005
+    result: passed
+    verified_at: '2026-12-13T18:49:37Z'
+    limitations: Describes the source revision only.
+  - id: VERIF-005
+    claim_id: CLAIM-005
+    strategy: structural
+    method: Inspect committed tree and selected blob identity.
+    inputs:
+      - EVID-006
+    result: passed
+    verified_at: '2026-12-13T18:49:37Z'
+    limitations: Describes the source revision only.
+  - id: VERIF-006
+    claim_id: CLAIM-006
+    strategy: structural
+    method: Inspect committed tree and selected blob identity.
+    inputs:
+      - EVID-007
+    result: passed
+    verified_at: '2026-12-13T18:49:37Z'
+    limitations: Describes the source revision only.
+  - id: VERIF-007
+    claim_id: CLAIM-007
+    strategy: structural
+    method: Inspect committed tree and selected blob identity.
+    inputs:
+      - EVID-008
+    result: passed
+    verified_at: '2026-12-13T18:49:37Z'
+    limitations: Describes the source revision only.
+  - id: VERIF-008
+    claim_id: CLAIM-008
+    strategy: structural
+    method: Inspect committed tree and selected blob identity.
+    inputs:
+      - EVID-009
+    result: passed
+    verified_at: '2026-12-13T18:49:37Z'
+    limitations: Describes the source revision only.
+  - id: VERIF-009
+    claim_id: CLAIM-009
+    strategy: structural
+    method: Inspect committed tree and selected blob identity.
+    inputs:
+      - EVID-010
+    result: passed
+    verified_at: '2026-12-13T18:49:37Z'
+    limitations: Describes the source revision only.
+  - id: VERIF-010
+    claim_id: CLAIM-010
+    strategy: structural
+    method: Inspect committed tree and selected blob identity.
+    inputs:
+      - EVID-011
+    result: passed
+    verified_at: '2026-12-13T18:49:37Z'
+    limitations: Describes the source revision only.
+  - id: VERIF-011
+    claim_id: CLAIM-011
+    strategy: structural
+    method: Inspect committed tree and selected blob identity.
+    inputs:
+      - EVID-012
+    result: passed
+    verified_at: '2026-12-13T18:49:37Z'
+    limitations: Describes the source revision only.
+  - id: VERIF-012
+    claim_id: CLAIM-012
+    strategy: structural
+    method: Inspect committed tree and selected blob identity.
+    inputs:
+      - EVID-001
+    result: passed
+    verified_at: '2026-12-13T18:49:37Z'
+    limitations: Describes the source revision only.
+  - id: VERIF-013
+    claim_id: CLAIM-013
+    strategy: structural
+    method: Inspect committed tree and selected blob identity.
+    inputs:
+      - EVID-002
+    result: passed
+    verified_at: '2026-12-13T18:49:37Z'
+    limitations: Describes the source revision only.

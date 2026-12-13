@@ -1,0 +1,35 @@
+---
+id: REPO-001
+type: repository
+name: armageddon_labs
+purpose: The README introduction mentions labs, Terraform.
+repository_type:
+  - infrastructure as code
+  - package-based project
+  - test sources
+languages_by_file_extension:
+  Terraform: 464
+  Markdown: 16
+  Python: 9
+  Shell: 3
+  HTML: 2
+  JavaScript: 1
+source_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+confidence: High for source presence
+evidence:
+  - EVID-001
+  - EVID-002
+  - EVID-003
+  - EVID-004
+  - EVID-005
+  - EVID-006
+  - EVID-007
+  - EVID-008
+  - EVID-009
+  - EVID-010
+  - EVID-011
+  - EVID-012
+unverified:
+  - Runtime configuration
+  - Deployed services
+  - Operational maturity

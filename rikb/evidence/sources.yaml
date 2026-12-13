@@ -1,0 +1,84 @@
+---
+sources:
+  - id: SRC-001
+    type: git_metadata
+    version_or_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+    related_evidence:
+      - EVID-001
+  - id: SRC-002
+    type: documentation
+    version_or_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+    related_evidence:
+      - EVID-002
+    repo_relative_path: README.md
+    git_blob: 85f643de8678230e82c02273f6fa7ab94c9d0019
+  - id: SRC-003
+    type: infrastructure
+    version_or_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+    related_evidence:
+      - EVID-003
+    repo_relative_path: rds-app/lab_1a/terraform/outputs.tf
+    git_blob: 46737d159ab93739b1c72c77c321eb82cc7f1e4d
+  - id: SRC-004
+    type: infrastructure
+    version_or_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+    related_evidence:
+      - EVID-004
+    repo_relative_path: rds-app/lab_1a/terraform/variables.tf
+    git_blob: fce2a66e57c3b42affc56b021a707df3cb23b96e
+  - id: SRC-005
+    type: infrastructure
+    version_or_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+    related_evidence:
+      - EVID-005
+    repo_relative_path: rds-app/lab_3/terraform/edge/edge_deploy/main.tf
+    git_blob: 9c256b75a7a48f0192fdf4268f2e37d9ed01d42a
+  - id: SRC-006
+    type: infrastructure
+    version_or_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+    related_evidence:
+      - EVID-006
+    repo_relative_path: rds-app/lab_3/terraform/edge/edge_deploy/providers.tf
+    git_blob: d5a068a286283089d8f314cafb1ade15a3f59542
+  - id: SRC-007
+    type: manifest
+    version_or_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+    related_evidence:
+      - EVID-007
+    repo_relative_path: rds-app/lab_3/app/requirements.txt
+    git_blob: ad49d2fbabefb44ff47de999645fecd44bf54b92
+  - id: SRC-008
+    type: source
+    version_or_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+    related_evidence:
+      - EVID-008
+    repo_relative_path: rds-app/lab_3/app/app.py
+    git_blob: cdbf82282d1fc0b53b6e91ed49368b1ed1e521bb
+  - id: SRC-009
+    type: test
+    version_or_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+    related_evidence:
+      - EVID-009
+    repo_relative_path: rds-app/lab_3/tests/test_app.py
+    git_blob: 940ac941aff69dc76671571f024c7cddd55675a6
+  - id: SRC-010
+    type: test
+    version_or_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+    related_evidence:
+      - EVID-010
+    repo_relative_path: rds-app/lab_3/terraform/modules/compute/tests/test_application_packaging.py
+    git_blob: ed5f6e53df5ff5288574699c3ba62cc4466f280a
+  - id: SRC-011
+    type: subproject_docs
+    version_or_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+    related_evidence:
+      - EVID-011
+    repo_relative_path: rds-app/lab_3/README.md
+    git_blob: 565b69898a9e413367039ab95293237c124a79b8
+  - id: SRC-012
+    type: subproject_docs
+    version_or_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+    related_evidence:
+      - EVID-012
+    repo_relative_path: rds-app/lab_3/app/README.md
+    git_blob: d6ae38d5c1d4f1919dee50d9e5c3ca77c8461c1a

@@ -1,0 +1,184 @@
+---
+claims:
+  - id: CLAIM-001
+    statement: Project README is tracked at README.md.
+    claim_type: documentation
+    state: observed
+    source_ids:
+      - SRC-002
+    evidence_ids:
+      - EVID-002
+    verification_ids:
+      - VERIF-001
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:49:37Z'
+      valid_for_source_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+  - id: CLAIM-002
+    statement: Terraform output declarations is tracked at rds-app/lab_1a/terraform/outputs.tf.
+    claim_type: architecture
+    state: observed
+    source_ids:
+      - SRC-003
+    evidence_ids:
+      - EVID-003
+    verification_ids:
+      - VERIF-002
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:49:37Z'
+      valid_for_source_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+  - id: CLAIM-003
+    statement: Terraform input declarations is tracked at rds-app/lab_1a/terraform/variables.tf.
+    claim_type: architecture
+    state: observed
+    source_ids:
+      - SRC-004
+    evidence_ids:
+      - EVID-004
+    verification_ids:
+      - VERIF-003
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:49:37Z'
+      valid_for_source_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+  - id: CLAIM-004
+    statement: Terraform configuration is tracked at rds-app/lab_3/terraform/edge/edge_deploy/main.tf.
+    claim_type: architecture
+    state: observed
+    source_ids:
+      - SRC-005
+    evidence_ids:
+      - EVID-005
+    verification_ids:
+      - VERIF-004
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:49:37Z'
+      valid_for_source_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+  - id: CLAIM-005
+    statement: Terraform provider configuration is tracked at rds-app/lab_3/terraform/edge/edge_deploy/providers.tf.
+    claim_type: architecture
+    state: observed
+    source_ids:
+      - SRC-006
+    evidence_ids:
+      - EVID-006
+    verification_ids:
+      - VERIF-005
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:49:37Z'
+      valid_for_source_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+  - id: CLAIM-006
+    statement: Python requirements is tracked at rds-app/lab_3/app/requirements.txt.
+    claim_type: architecture
+    state: observed
+    source_ids:
+      - SRC-007
+    evidence_ids:
+      - EVID-007
+    verification_ids:
+      - VERIF-006
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:49:37Z'
+      valid_for_source_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+  - id: CLAIM-007
+    statement: Python application module is tracked at rds-app/lab_3/app/app.py.
+    claim_type: architecture
+    state: observed
+    source_ids:
+      - SRC-008
+    evidence_ids:
+      - EVID-008
+    verification_ids:
+      - VERIF-007
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:49:37Z'
+      valid_for_source_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+  - id: CLAIM-008
+    statement: Test source file is tracked at rds-app/lab_3/tests/test_app.py.
+    claim_type: architecture
+    state: observed
+    source_ids:
+      - SRC-009
+    evidence_ids:
+      - EVID-009
+    verification_ids:
+      - VERIF-008
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:49:37Z'
+      valid_for_source_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+  - id: CLAIM-009
+    statement: Test source file is tracked at rds-app/lab_3/terraform/modules/compute/tests/test_application_packaging.py.
+    claim_type: architecture
+    state: observed
+    source_ids:
+      - SRC-010
+    evidence_ids:
+      - EVID-010
+    verification_ids:
+      - VERIF-009
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:49:37Z'
+      valid_for_source_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+  - id: CLAIM-010
+    statement: Subproject README is tracked at rds-app/lab_3/README.md.
+    claim_type: documentation
+    state: observed
+    source_ids:
+      - SRC-011
+    evidence_ids:
+      - EVID-011
+    verification_ids:
+      - VERIF-010
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:49:37Z'
+      valid_for_source_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+  - id: CLAIM-011
+    statement: Subproject README is tracked at rds-app/lab_3/app/README.md.
+    claim_type: documentation
+    state: observed
+    source_ids:
+      - SRC-012
+    evidence_ids:
+      - EVID-012
+    verification_ids:
+      - VERIF-011
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:49:37Z'
+      valid_for_source_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+  - id: CLAIM-012
+    statement: The source revision contains 734 regular tracked files.
+    claim_type: documentation
+    state: observed
+    source_ids:
+      - SRC-001
+    evidence_ids:
+      - EVID-001
+    verification_ids:
+      - VERIF-012
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:49:37Z'
+      valid_for_source_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
+  - id: CLAIM-013
+    statement: The README introduction mentions labs, Terraform.
+    claim_type: documentation
+    state: observed
+    source_ids:
+      - SRC-002
+    evidence_ids:
+      - EVID-002
+    verification_ids:
+      - VERIF-013
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:49:37Z'
+      valid_for_source_commit: 76fba8b325d2469dc40eb4683442ec2ae3e320a3
