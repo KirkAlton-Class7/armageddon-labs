@@ -127,3 +127,6 @@ rendered/*
 # ───────────────────────────────
 
 backup/
+
+# Build Lambda layer dependencies locally.
+**/terraform/lambda/layers/**/site-packages/
